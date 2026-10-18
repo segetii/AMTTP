@@ -1,0 +1,20 @@
+{
+  "status": "WEAK",
+  "best": {
+    "asset": "sol",
+    "feature_set": "pruned_core",
+    "mode": "raw",
+    "auc_always": 0.511614495906225,
+    "brier_cal": 0.250429761026801,
+    "best_thr": 0.6,
+    "best_pthr": NaN,
+    "best_mthr": NaN,
+    "best_coverage": 0.10204081632653061,
+    "best_n": 2200,
+    "best_auc": 0.54124745497065,
+    "best_acc": 0.5304545454545454,
+    "best_mean_ret": 0.0003926840362430161,
+    "best_sharpe_proxy": 3.1434702322333328
+  },
+  "takeaway": "Use calibrated 1h model + confidence threshold (+ optional meta gate). Planner should abstain outside the confidence set."
+}

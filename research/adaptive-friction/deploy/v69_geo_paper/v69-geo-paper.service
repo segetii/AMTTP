@@ -1,0 +1,11 @@
+[Unit]
+Description=v69 geo_flip paper (manual / timer off until verified)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=amttp
+WorkingDirectory=/opt/amttp/v69_geo_paper
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/amttp/v69_geo_paper/.venv/bin/python /opt/amttp/v69_geo_paper/v69_geo_paper_hourly.py
+Nice=10

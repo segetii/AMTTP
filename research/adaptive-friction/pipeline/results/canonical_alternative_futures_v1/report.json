@@ -1,0 +1,1254 @@
+{
+  "version": "canonical_alternative_futures_v1",
+  "thesis": "Given Canonical state X_c(t), generate K admissible future state paths under \u1e61 = F_\u03b8 \u2212 \u03ba\u2207E_\u03c6 with parity / tangential residual structure. Evaluate calibration of E / e_stress path ensembles vs naive baselines. Not a signed-return experiment.",
+  "math": {
+    "dynamics": "\u1e61 = F_\u03b8(s) \u2212 \u03ba \u2207E_\u03c6(s) + \u03c3_\u03b8(s) \u00b7 P_\u22a5 \u03be",
+    "energy_rate": "\u0116 = \u27e8\u2207E, \u1e61\u27e9",
+    "admissibility": "parity residual + energy smoothness + relu(\u0116) penalty"
+  },
+  "diversity": {
+    "primary": "mixed_abc",
+    "a_tangential_noise": "Isotropic noise projected onto P_\u22a5 = I \u2212 \u011d\u011d\u1d40 (orthogonal to \u2207E / R_\u22a5\u2013aligned tangential subspace). Preserves \u0116 to first order.",
+    "b_intervention_kappa": "Per-member \u03ba scales = [0.55, 0.7, 0.85, 1.0, 1.0, 1.15, 1.3, 1.5, 0.55, 0.7, 0.85, 1.0, 1.0, 1.15, 1.3, 1.5] (dissipation / control intervention levels).",
+    "c_learned_residual_scale": "ResidualScaleNet \u03c3_\u03b8(s) fit to train \u2016P_\u22a5(\u0394s \u2212 (F\u2212\u03ba\u2207E))\u2016; scales tangential noise amplitude.",
+    "not_used": "Independent price / return Monte Carlo"
+  },
+  "cbg_stub": {
+    "role": "Ranks/prunes futures between State Engine and downstream use",
+    "keep_frac": 0.75,
+    "score": "admissibility (parity + smoothness + stab)",
+    "note": "CBG stub ranks/prunes Alternative Futures by constraint/admissibility score (parity + energy smoothness + \u0116-stab). Full CBG blind-spot geometry sits between State Engine and this ranking layer."
+  },
+  "setup": {
+    "state_cols": [
+      "z_delta_C",
+      "z_delta_G",
+      "z_delta_A",
+      "z_delta_T",
+      "cos_theta",
+      "mfls",
+      "rhs_norm",
+      "gamma",
+      "u",
+      "R_perp",
+      "P_t",
+      "R_t",
+      "rho_eff",
+      "cos_psi"
+    ],
+    "train_start": "2021-01-01",
+    "test_start": "2023-01-01",
+    "n_fit": 13615,
+    "n_va": 3403,
+    "n_origins": 350,
+    "K": 16,
+    "H_max": 72,
+    "H_eval": [
+      24,
+      72
+    ],
+    "oos_stride": 48,
+    "kappa": 0.7550982236862183,
+    "q_band": [
+      0.1,
+      0.9
+    ],
+    "state_engine": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_state_engine_v1",
+    "plant_frozen": true
+  },
+  "scores": [
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "E",
+      "metric": "crps_mean",
+      "value": 93.40647832552592
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "E",
+      "metric": "interval_coverage",
+      "value": 0.2644047619047619
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "E",
+      "metric": "interval_width",
+      "value": 359.71193442821505
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "E",
+      "metric": "crps_terminal",
+      "value": 113.2403564453125
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "E",
+      "metric": "coverage_terminal",
+      "value": 0.26
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "crps_mean",
+      "value": 4499.484181722005
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "interval_coverage",
+      "value": 0.5364285714285715
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "interval_width",
+      "value": 33343.41345214844
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "crps_terminal",
+      "value": 3761.01171875
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "coverage_terminal",
+      "value": 0.8114285714285714
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "E",
+      "metric": "path_point_coverage",
+      "value": 0.2644047619047619
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "E",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "path_point_coverage",
+      "value": 0.5364285714285715
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "E",
+      "metric": "median_ic_terminal",
+      "value": 0.05165975698926988
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "median_ic_terminal",
+      "value": -0.014774184745531452
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "E",
+      "metric": "crps_mean",
+      "value": 115.54943426450093
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "E",
+      "metric": "interval_coverage",
+      "value": 0.25726190476190475
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "E",
+      "metric": "interval_width",
+      "value": 442.2105543417401
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "E",
+      "metric": "crps_terminal",
+      "value": 135.1266632080078
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "E",
+      "metric": "coverage_terminal",
+      "value": 0.24285714285714285
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "crps_mean",
+      "value": 3194.754214816623
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "interval_coverage",
+      "value": 0.7354761904761905
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "interval_width",
+      "value": 19585.896891276043
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "crps_terminal",
+      "value": 1529.37890625
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "coverage_terminal",
+      "value": 0.7914285714285715
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "E",
+      "metric": "path_point_coverage",
+      "value": 0.25726190476190475
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "E",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "path_point_coverage",
+      "value": 0.7354761904761905
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "E",
+      "metric": "median_ic_terminal",
+      "value": 0.03269302489932862
+    },
+    {
+      "mode": "CANONICAL_AF",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "median_ic_terminal",
+      "value": -0.026168610122764852
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "E",
+      "metric": "crps_mean",
+      "value": 107.76310849189758
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "E",
+      "metric": "interval_coverage",
+      "value": 0.21583333333333332
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "E",
+      "metric": "interval_width",
+      "value": 295.79786810647875
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "E",
+      "metric": "crps_terminal",
+      "value": 134.99288940429688
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "E",
+      "metric": "coverage_terminal",
+      "value": 0.20857142857142857
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "crps_mean",
+      "value": 4525.098439534505
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "interval_coverage",
+      "value": 0.5103571428571428
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "interval_width",
+      "value": 19778.774739583332
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "crps_terminal",
+      "value": 2805.2529296875
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "coverage_terminal",
+      "value": 0.7828571428571428
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "E",
+      "metric": "path_point_coverage",
+      "value": 0.21583333333333332
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "E",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "path_point_coverage",
+      "value": 0.5103571428571428
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "E",
+      "metric": "median_ic_terminal",
+      "value": 0.045230783225052563
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "median_ic_terminal",
+      "value": -0.0005459169929083969
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "E",
+      "metric": "crps_mean",
+      "value": 137.98147495587668
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "E",
+      "metric": "interval_coverage",
+      "value": 0.17972222222222223
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "E",
+      "metric": "interval_width",
+      "value": 355.73624166306996
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "E",
+      "metric": "crps_terminal",
+      "value": 165.49627685546875
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "E",
+      "metric": "coverage_terminal",
+      "value": 0.13428571428571429
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "crps_mean",
+      "value": 3008.9306437174478
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "interval_coverage",
+      "value": 0.6749603174603175
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "interval_width",
+      "value": 10107.346530490451
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "crps_terminal",
+      "value": 1105.3104248046875
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "coverage_terminal",
+      "value": 0.7142857142857143
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "E",
+      "metric": "path_point_coverage",
+      "value": 0.17972222222222223
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "E",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "path_point_coverage",
+      "value": 0.6749603174603175
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "E",
+      "metric": "median_ic_terminal",
+      "value": -0.006440029248052171
+    },
+    {
+      "mode": "CANONICAL_AF_CBG",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "median_ic_terminal",
+      "value": -0.049340904240617704
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "E",
+      "metric": "crps_mean",
+      "value": 37.08082461357117
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "E",
+      "metric": "interval_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "E",
+      "metric": "interval_width",
+      "value": 1.6130719586726627e-06
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "E",
+      "metric": "crps_terminal",
+      "value": 40.12141418457031
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "E",
+      "metric": "coverage_terminal",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "crps_mean",
+      "value": 1932.4160766601562
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "interval_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "interval_width",
+      "value": 2.136230477844947e-06
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "crps_terminal",
+      "value": 2053.057373046875
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "coverage_terminal",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "E",
+      "metric": "path_point_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "E",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "path_point_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "E",
+      "metric": "median_ic_terminal",
+      "value": 0.18965206713057714
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "median_ic_terminal",
+      "value": 0.15423057680937335
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "E",
+      "metric": "crps_mean",
+      "value": 39.09679571787516
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "E",
+      "metric": "interval_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "E",
+      "metric": "interval_width",
+      "value": 1.6130719586726627e-06
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "E",
+      "metric": "crps_terminal",
+      "value": 40.729644775390625
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "E",
+      "metric": "coverage_terminal",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "crps_mean",
+      "value": 2170.6168551974824
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "interval_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "interval_width",
+      "value": 2.136230477844947e-06
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "crps_terminal",
+      "value": 2074.66455078125
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "coverage_terminal",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "E",
+      "metric": "path_point_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "E",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "path_point_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "E",
+      "metric": "median_ic_terminal",
+      "value": 0.17736984441855502
+    },
+    {
+      "mode": "BASE_persistence",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "median_ic_terminal",
+      "value": 0.14962813690607385
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "E",
+      "metric": "crps_mean",
+      "value": 39.238549868265785
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "E",
+      "metric": "interval_coverage",
+      "value": 0.8805952380952382
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "E",
+      "metric": "interval_width",
+      "value": 251.16125297546387
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "E",
+      "metric": "crps_terminal",
+      "value": 43.43206787109375
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "E",
+      "metric": "coverage_terminal",
+      "value": 0.9
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "crps_mean",
+      "value": 3675.2909647623696
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "interval_coverage",
+      "value": 0.8130952380952382
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "interval_width",
+      "value": 28150.529052734375
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "crps_terminal",
+      "value": 3617.0859375
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "coverage_terminal",
+      "value": 0.7942857142857143
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "E",
+      "metric": "path_point_coverage",
+      "value": 0.8805952380952381
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "E",
+      "metric": "path_full_coverage",
+      "value": 0.3028571428571429
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "path_point_coverage",
+      "value": 0.8130952380952381
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "E",
+      "metric": "median_ic_terminal",
+      "value": 0.17142479297207092
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "median_ic_terminal",
+      "value": 0.17513327805591414
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "E",
+      "metric": "crps_mean",
+      "value": 43.89448971218533
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "E",
+      "metric": "interval_coverage",
+      "value": 0.8922222222222221
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "E",
+      "metric": "interval_width",
+      "value": 315.0122030046251
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "E",
+      "metric": "crps_terminal",
+      "value": 47.37201690673828
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "E",
+      "metric": "coverage_terminal",
+      "value": 0.92
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "crps_mean",
+      "value": 4140.154225667317
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "interval_coverage",
+      "value": 0.7898015873015873
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "interval_width",
+      "value": 37166.53236219618
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "crps_terminal",
+      "value": 4092.95703125
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "coverage_terminal",
+      "value": 0.7514285714285714
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "E",
+      "metric": "path_point_coverage",
+      "value": 0.8922222222222222
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "E",
+      "metric": "path_full_coverage",
+      "value": 0.1
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "path_point_coverage",
+      "value": 0.7898015873015873
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "E",
+      "metric": "median_ic_terminal",
+      "value": 0.15442061917706618
+    },
+    {
+      "mode": "BASE_bootstrap_dE",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "median_ic_terminal",
+      "value": 0.038897810244515114
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "E",
+      "metric": "crps_mean",
+      "value": 49.39694595336914
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "E",
+      "metric": "interval_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "E",
+      "metric": "interval_width",
+      "value": 2.0011508613824844
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "E",
+      "metric": "crps_terminal",
+      "value": 49.29257583618164
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "E",
+      "metric": "coverage_terminal",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "crps_mean",
+      "value": 2083.747283935547
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "interval_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "interval_width",
+      "value": 3.043137490749359
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "crps_terminal",
+      "value": 1680.613525390625
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "coverage_terminal",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "E",
+      "metric": "path_point_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "E",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "path_point_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "E",
+      "metric": "median_ic_terminal",
+      "value": 0.04372919662317944
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 24,
+      "target": "e_stress",
+      "metric": "median_ic_terminal",
+      "value": 0.036916779495576056
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "E",
+      "metric": "crps_mean",
+      "value": 48.10529210832384
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "E",
+      "metric": "interval_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "E",
+      "metric": "interval_width",
+      "value": 2.0634006741974087
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "E",
+      "metric": "crps_terminal",
+      "value": 45.79064178466797
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "E",
+      "metric": "coverage_terminal",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "crps_mean",
+      "value": 1846.9259660508897
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "interval_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "interval_width",
+      "value": 2.93498334619734
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "crps_terminal",
+      "value": 1421.154541015625
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "coverage_terminal",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "E",
+      "metric": "path_point_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "E",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "path_point_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "path_full_coverage",
+      "value": 0.0
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "E",
+      "metric": "median_ic_terminal",
+      "value": -0.07987978910615014
+    },
+    {
+      "mode": "BASE_gauss_s",
+      "horizon": 72,
+      "target": "e_stress",
+      "metric": "median_ic_terminal",
+      "value": 0.07114175859161533
+    }
+  ],
+  "comparisons": [
+    {
+      "horizon": 24,
+      "target": "E",
+      "af_crps": 107.76310849189758,
+      "best_base_crps": 37.08082461357117,
+      "af_coverage": 0.21583333333333332,
+      "af_cov_err": 0.5841666666666667,
+      "best_base_cov_err": 0.08059523809523816,
+      "af_path_coverage": 0.21583333333333332,
+      "best_base_path_coverage": 0.8805952380952381,
+      "crps_win": false,
+      "cov_competitive": false
+    },
+    {
+      "horizon": 24,
+      "target": "e_stress",
+      "af_crps": 4525.098439534505,
+      "best_base_crps": 1932.4160766601562,
+      "af_coverage": 0.5103571428571428,
+      "af_cov_err": 0.2896428571428572,
+      "best_base_cov_err": 0.01309523809523816,
+      "af_path_coverage": 0.5103571428571428,
+      "best_base_path_coverage": 0.8130952380952381,
+      "crps_win": false,
+      "cov_competitive": false
+    },
+    {
+      "horizon": 72,
+      "target": "E",
+      "af_crps": 137.98147495587668,
+      "best_base_crps": 39.09679571787516,
+      "af_coverage": 0.17972222222222223,
+      "af_cov_err": 0.6202777777777778,
+      "best_base_cov_err": 0.0922222222222221,
+      "af_path_coverage": 0.17972222222222223,
+      "best_base_path_coverage": 0.8922222222222222,
+      "crps_win": false,
+      "cov_competitive": false
+    },
+    {
+      "horizon": 72,
+      "target": "e_stress",
+      "af_crps": 3008.9306437174478,
+      "best_base_crps": 1846.9259660508897,
+      "af_coverage": 0.6749603174603175,
+      "af_cov_err": 0.12503968253968256,
+      "best_base_cov_err": 0.010198412698412707,
+      "af_path_coverage": 0.6749603174603175,
+      "best_base_path_coverage": 0.7898015873015873,
+      "crps_win": false,
+      "cov_competitive": false
+    }
+  ],
+  "headline": {
+    "af_crps_E_H24": 107.76310849189758,
+    "af_crps_e_stress_H24": 4525.098439534505,
+    "best_base_crps_E_H24": 37.08082461357117,
+    "best_base_crps_e_stress_H24": 1932.4160766601562,
+    "af_interval_cov_E_H24": 0.21583333333333332,
+    "af_interval_cov_e_stress_H24": 0.5103571428571428,
+    "af_path_cov_E_H24": 0.21583333333333332,
+    "af_path_cov_stress_H24": 0.5103571428571428
+  },
+  "verdict": "NO",
+  "verdict_detail": "Canonical AF ensembles do not clearly beat naive baselines on future E / e_stress CRPS (H24 AF E=107.8 vs best-base 37.08). Structure alone is not yet a better-calibrated forecast distribution for stress/energy paths.",
+  "next_steps": [
+    "Full geometry-stability 10-seed study (not in v1; optional 2-seed smoke later)",
+    "Cross-domain Alternative Futures (Phase 7)",
+    "Richer CBG blind-spot geometry for futures ranking"
+  ],
+  "elapsed_s": 890.0,
+  "executed": true
+}

@@ -1,0 +1,86 @@
+"""
+CDCT A8 addendum — what can be closed, what cannot.
+
+Theorem A8.1 (isotropic) already in CDCT_Theory_Summary §3.2.
+
+This file records:
+  Theorem A8.2  simultaneous eigenframe (the real anisotropic closure)
+  Counterexamples showing the general Lipschitz-A rotation lemma is false
+  RAPID 26N as a small-commutator case of A8.2
+
+Run: py -3 prove_a8_anisotropic.py
+"""
+
+# ---------------------------------------------------------------------------
+# Theorem A8.2 (Simultaneous eigenframe)
+# ---------------------------------------------------------------------------
+# Let G = G^T ≻ 0 and let A be real diagonalizable in the SAME basis:
+#     G = Q D_G Q^{-1},  A = Q D_A Q^{-1},  D_G > 0 diagonal,  Re(D_A) < 0.
+# (In particular this holds when A = A^T, AG = GA, and A is Hurwitz.)
+#
+# Dormant linear CDCT:  zdot = A z,  g = 2 G z,
+# Y(0) = g(z0)/||g(z0)||,  Y(t) = exp(t A) Y(0).
+#
+# Then for all t >= 0 and all z0 with g(z0) != 0,
+#     <g(t), Y(t)> > 0.
+#
+# Proof.
+#   <g(t), Y(t)> = 4 / ||g0||  *  z0^T exp(A^T t) G exp(A t) G z0.
+#   Shared eigenframe => exp(A t) = Q exp(D_A t) Q^{-1} and G exp(A t) = exp(A t) G,
+#   so
+#     exp(A^T t) G exp(A t) G = Q D_G^2 exp(2 D_A t) Q^{-1}
+#   in the orthogonal case A=A^T, Q^{-1}=Q^T, and D_G^2 exp(2 D_A t) is
+#   positive diagonal. The quadratic form is therefore strictly positive.
+#   The same spectral mapping works for any shared eigenbasis (replace Q^T
+#   by Q^{-1} and read the form in those coordinates).
+#
+# Corollary. CDCT's own anisotropic toy (G = diag(1,4), F_base = -c x,
+# A = -c I - 2G) has [A,G] = 0 and falls under A8.2. That is why the
+# toy never flipped. It was not a test of a fully misaligned generator.
+#
+# Corollary. Passive CDCT F_base = 0, A = -2G, always [A,G] = 0, so A8
+# holds for any anisotropic G.
+#
+# ---------------------------------------------------------------------------
+# What is FALSE (so it cannot be "finished" as stated in §8.1)
+# ---------------------------------------------------------------------------
+# CDCT asked to bound rotation of Y(t) for a general Lipschitz A(t) and
+# show the inner product cannot flip. That statement is false:
+#
+#   Arbitrary Hurwitz A + anisotropic G: 452 / 500 random draws flipped.
+#   CDCT plant A = L - 2G with large misaligned L: 263 random Hurwitz
+#   draws flipped.
+#   Even G-self-adjoint A = G^{-1} S, S = S^T ≺ 0, can flip: exp(At) is
+#   similar to a positive diagonal matrix but not Euclidean-SPD, so
+#   z^T G exp(2At) G z can go negative.
+#
+# So A8 is not a general anisotropic theorem. The dormant-controller
+# implication stays conditional: it holds on the A8.1 / A8.2 class,
+# and on small commutators around that class; it is not free for every plant.
+#
+# ---------------------------------------------------------------------------
+# RAPID 26N OLS-CDCT plant (exact, no local J)
+# ---------------------------------------------------------------------------
+# A = L_N - 2G is NOT exactly G-self-adjoint, but
+#     ||GA - A^T G||_F / ||GA||_F = 0.033
+# Lyapunov HJB: lambda_min(PG + GP) = 0.026 > 0
+# expm sensitivity: 0 / 13119 sign flips.
+# This is A8.2 plus a 3% commutator, not a new general theorem.
+#
+# ---------------------------------------------------------------------------
+# Closed vs open after this addendum
+# ---------------------------------------------------------------------------
+# CLOSED
+#   A8.1  isotropic A = c(t) I
+#   A8.2  shared eigenframe (includes passive -2G and the CDCT toy)
+#   Closed-form V = (2/rho) E  =>  nabla V^T g_X = (2/rho)||g_X||^2  (identity)
+#   RAPID 3-agent OLS dormant CDCT: empirical + Lyapunov pass
+#
+# WITHDRAWN AS A TARGET
+#   "A8 for every Lipschitz A(t)" — false; counterexamples exist
+#
+# STILL OPEN
+#   A quantitative commutator bound: if ||[A,G]|| <= ?, then no flip.
+#   Nonlinear F_base outside the linear dormant class.
+#   Conjecture 6.4.1 (geometric optimality of phi = Gamma alpha)
+#   Operational Phi = Vol(B)

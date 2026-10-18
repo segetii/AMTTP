@@ -1,5 +1,7 @@
 # 08 — The Unified Paper
 
+Living control specification: [`../../CANONICAL_CONTROL.md`](../../CANONICAL_CONTROL.md).
+
 ## One Sentence
 
 > **Financial systems fail to detect the crises they create because detection failure and instability share the same geometric structure — and the gradient of that structure is the provably minimal corrective force.**

@@ -1,0 +1,22 @@
+====================================================================================================
+  SCIENTIFIC CONCLUSION
+====================================================================================================
+
+  Returns (Canonical best RVR):  H1=1.0002  H24=1.0002  → NO
+  Forward vol H24 (Canon RVR):   0.8532  → YES
+  Conv return RVR:               H1=1.0019  H24=1.0137
+  Combined return RVR:           H1=1.0013  H24=1.0127
+  Canon-beyond-Conv ΔRVR:        H1=+0.0006  H24=+0.0009
+
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │ RETURNS: Canonical explains little OOS return variance (best RVR H1=1.00
+  │ 02, H24=1.0002) → verdict=NO. FORWARD VOL: best Canon RVR=0.8532 → verdi
+  │ ct=YES. Canon-beyond-Conv RVR drop (returns): H1=+0.0006, H24=+0.0009. C
+  │ BG should target r_residual (≈r), not re-predict price from Canon alone.
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  residual_series → C:\amttp\research\adaptive-friction\pipeline\results\canonical_residual_decomposition_v1\residual_series.parquet
+  report          → C:\amttp\research\adaptive-friction\pipeline\results\canonical_residual_decomposition_v1\report.json
+  table           → C:\amttp\research\adaptive-friction\pipeline\results\canonical_residual_decomposition_v1\unexplained_variance_table.csv
+  elapsed         → 25.8s
+====================================================================================================

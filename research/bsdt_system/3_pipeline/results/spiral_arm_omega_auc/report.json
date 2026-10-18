@@ -1,0 +1,323 @@
+{
+  "version": "spiral_arm_omega_auc_v1",
+  "agenda": [
+    "causal two-channel phase",
+    "arm/\u03a9 AUC primary",
+    "ITD K>=2",
+    "return metrics on certified bars only"
+  ],
+  "arm_balance_train": {
+    "n": 17518,
+    "plus": 0.4767096700536591,
+    "minus": 0.523290329946341,
+    "balance": 0.9109850550889058,
+    "visible": true,
+    "spiral_y_std": 2.577074996746462
+  },
+  "arm_balance_oos": {
+    "n": 29928,
+    "plus": 0.4916132050253943,
+    "minus": 0.5083867949746057,
+    "balance": 0.9670062438383175,
+    "visible": true,
+    "spiral_y_std": 1.4874481080253013
+  },
+  "saturation": {
+    "columns": [
+      {
+        "name": "spiral_y",
+        "std": 2.004565357489357,
+        "dead_frac": 4.215407313731689e-05,
+        "spike_frac": 0.0,
+        "ok": true
+      },
+      {
+        "name": "omega",
+        "std": 0.39925791017887974,
+        "dead_frac": 2.1077036568658446e-05,
+        "spike_frac": 0.0,
+        "ok": true
+      },
+      {
+        "name": "ang_mom",
+        "std": 9.625139614057849,
+        "dead_frac": 4.215407313731689e-05,
+        "spike_frac": 2.1077036568658446e-05,
+        "ok": true
+      },
+      {
+        "name": "z_delta_C",
+        "std": 0.6522123057722776,
+        "dead_frac": 2.1077036568658446e-05,
+        "spike_frac": 0.0014964695963747498,
+        "ok": true
+      },
+      {
+        "name": "z_delta_G",
+        "std": 0.6518507225140212,
+        "dead_frac": 4.215407313731689e-05,
+        "spike_frac": 0.0011592370112762146,
+        "ok": true
+      },
+      {
+        "name": "z_delta_T",
+        "std": 1.037763156814843,
+        "dead_frac": 2.1077036568658446e-05,
+        "spike_frac": 0.00021077036568658446,
+        "ok": true
+      }
+    ],
+    "all_ok": true,
+    "n_cols": 6
+  },
+  "odd_map": {
+    "odd_map_ok": true,
+    "max_abs_err": 0.0,
+    "n_features": 62,
+    "names": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S0^3",
+      "S1^3",
+      "S2^3",
+      "S3^3",
+      "S4^3",
+      "S5^3",
+      "S0^2*S1",
+      "S0^2*S2",
+      "S0^2*S3",
+      "S0^2*S4",
+      "S0^2*S5",
+      "S1^2*S0",
+      "S1^2*S2",
+      "S1^2*S3",
+      "S1^2*S4",
+      "S1^2*S5",
+      "S2^2*S0",
+      "S2^2*S1",
+      "S2^2*S3",
+      "S2^2*S4",
+      "S2^2*S5",
+      "S3^2*S0",
+      "S3^2*S1",
+      "S3^2*S2",
+      "S3^2*S4",
+      "S3^2*S5",
+      "S4^2*S0",
+      "S4^2*S1",
+      "S4^2*S2",
+      "S4^2*S3",
+      "S4^2*S5",
+      "S5^2*S0",
+      "S5^2*S1",
+      "S5^2*S2",
+      "S5^2*S3",
+      "S5^2*S4",
+      "S0*S1*S2",
+      "S0*S1*S3",
+      "S0*S1*S4",
+      "S0*S1*S5",
+      "S0*S2*S3",
+      "S0*S2*S4",
+      "S0*S2*S5",
+      "S0*S3*S4",
+      "S0*S3*S5",
+      "S0*S4*S5",
+      "S1*S2*S3",
+      "S1*S2*S4",
+      "S1*S2*S5",
+      "S1*S3*S4",
+      "S1*S3*S5",
+      "S1*S4*S5",
+      "S2*S3*S4",
+      "S2*S3*S5",
+      "S2*S4*S5",
+      "S3*S4*S5"
+    ]
+  },
+  "arm_auc": [
+    {
+      "target": "arm_t",
+      "features": "full",
+      "n": 29928,
+      "auc": 0.9648277406919409,
+      "hit": 0.8783747661053194,
+      "base": 0.4916132050253943
+    },
+    {
+      "target": "arm_t+1",
+      "features": "lead",
+      "n": 29927,
+      "auc": 0.7079677272140865,
+      "hit": 0.5750994085608313,
+      "base": 0.49162963210478833
+    },
+    {
+      "target": "arm_t+24",
+      "features": "lead",
+      "n": 29904,
+      "auc": 0.4973373399468395,
+      "hit": 0.5067549491706795,
+      "base": 0.49163991439272337
+    },
+    {
+      "target": "arm_t+168",
+      "features": "lead",
+      "n": 29760,
+      "auc": 0.5025306818534759,
+      "hit": 0.5076612903225807,
+      "base": 0.49176747311827956
+    },
+    {
+      "target": "arm_t+336",
+      "features": "lead",
+      "n": 29592,
+      "auc": 0.5029009286540127,
+      "hit": 0.5063192754798594,
+      "base": 0.4918559070018924
+    }
+  ],
+  "omega_auc": [
+    {
+      "omega": 0,
+      "scope": "train",
+      "n": 15519,
+      "auc": 0.9595665828905604,
+      "hit": 0.9264772214704555,
+      "base": 0.8094593723822411
+    },
+    {
+      "omega": 0,
+      "scope": "oos",
+      "n": 29928,
+      "auc": 0.9899419268754682,
+      "hit": 0.9686246992782679,
+      "base": 0.9119219460037423
+    },
+    {
+      "omega": 1,
+      "scope": "train",
+      "n": 15519,
+      "auc": 0.9595665828905605,
+      "hit": 0.9264772214704555,
+      "base": 0.1905406276177589
+    },
+    {
+      "omega": 1,
+      "scope": "oos",
+      "n": 29928,
+      "auc": 0.9899419268754682,
+      "hit": 0.9686246992782679,
+      "base": 0.08807805399625769
+    }
+  ],
+  "omega_hard_acc_labeled": 0.9686246992782679,
+  "primary_discovery": {
+    "H": 48,
+    "psi": "path_mean",
+    "K_hat": 2,
+    "Delta": 1.9293908905325499,
+    "r_n": 0.5339289261715623,
+    "eta_hat": 1.5263914524563673,
+    "score": -1.210820249066822,
+    "assumptions_ok": true,
+    "n_Y": 2200
+  },
+  "primary_tag": "OK",
+  "forecasts": [
+    {
+      "name": "ITD_K2_path_mean_H48",
+      "K": 2,
+      "B": 5.246609519037218,
+      "e_omega": [
+        12.972174589219359,
+        19.061345107719127
+      ],
+      "cert_rate": 0.0,
+      "n_cert": 0,
+      "risk_k": 1,
+      "opp_k": 0,
+      "elapsed_s": 149.24971795082092
+    },
+    {
+      "name": "ITD_K2_path_mean_H120",
+      "K": 2,
+      "B": 5.246609519037218,
+      "e_omega": [
+        14.282294202805073,
+        15.724728825728437
+      ],
+      "cert_rate": 0.0,
+      "n_cert": 0,
+      "risk_k": 1,
+      "opp_k": 0,
+      "elapsed_s": 149.33121418952942
+    }
+  ],
+  "certified_return_evals": [
+    {
+      "all_oos": {
+        "tag": "all_oos",
+        "n": 29880,
+        "auc": 0.5085598081224663,
+        "hit": 0.4998661311914324,
+        "base": 0.5252008032128515
+      },
+      "certified_oos": {
+        "tag": "certified_oos",
+        "n": 0,
+        "auc": NaN,
+        "hit": NaN,
+        "base": NaN
+      },
+      "certified_any": {
+        "tag": "certified_any",
+        "n": 0,
+        "auc": NaN,
+        "hit": NaN,
+        "base": NaN
+      },
+      "cert_rate_oos": 0.0,
+      "cert_rate_all": 0.0,
+      "name": "ITD_K2_path_mean_H48",
+      "H": 48,
+      "psi": "path_mean",
+      "K": 2
+    },
+    {
+      "all_oos": {
+        "tag": "all_oos",
+        "n": 29808,
+        "auc": 0.5063619280413105,
+        "hit": 0.5010399892646269,
+        "base": 0.529723564143854
+      },
+      "certified_oos": {
+        "tag": "certified_oos",
+        "n": 0,
+        "auc": NaN,
+        "hit": NaN,
+        "base": NaN
+      },
+      "certified_any": {
+        "tag": "certified_any",
+        "n": 0,
+        "auc": NaN,
+        "hit": NaN,
+        "base": NaN
+      },
+      "cert_rate_oos": 0.0,
+      "cert_rate_all": 0.0,
+      "name": "ITD_K2_path_mean_H120",
+      "H": 120,
+      "psi": "path_mean",
+      "K": 2
+    }
+  ],
+  "elapsed_s": 494.3845782279968,
+  "note": "0.9 return-AUC is not the target. High arm/\u03a9 AUC + certified-only return metrics are the honest unlock path."
+}

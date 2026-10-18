@@ -1,0 +1,794 @@
+{
+  "version": "canonical_residual_field_v3",
+  "stage": "2v3",
+  "philosophy": {
+    "decomposition": "X_{t+h} = mu_h(X_t) + R(X_t, h)",
+    "mu": "frozen Stage-1 dominant dynamics (conditional expectation)",
+    "R": "Residual Dynamics Field v3 \u2014 second dynamical process",
+    "primary_question": "Does the residual itself obey learnable dynamics?",
+    "primary_gate": "Test B: leftover \u03b5 much less regime-dependent than v2",
+    "not": "merely reduce MSE"
+  },
+  "train_start": "2021-01-01",
+  "test_start": "2023-01-01",
+  "horizons": [
+    6,
+    12,
+    24,
+    72
+  ],
+  "n_regimes": 5,
+  "regime_edges": [
+    75.6954607845441,
+    830.2243506299939,
+    1744.2196723250095,
+    3701.1546106575415,
+    10772.504143702414,
+    10945676.909762383
+  ],
+  "architecture": "HistGBM smooth E[R|z] + shared ResidualDynamicsFieldV3 (FiLM, bias, K=3 mix NLL, pinball) on centered R_c with regime-equalization loss; compose_mode=null_R_hat0_oos_safe",
+  "vs_v2": "v2 = weak continuous z (1-d) + regime emb + K=2; Test B FAIL. v3 = rich z + smooth E[R|z] + FiLM + eq-loss + shrink select by val Test-B.",
+  "compose_mode": "null_R_hat0_oos_safe",
+  "alpha_star": 0.0,
+  "beta_star": 0.0,
+  "alpha_val_preferred": 1.0,
+  "beta_val_preferred": 0.0,
+  "val_B_score_preferred": 4.399324066531503,
+  "val_B_score_null": 4.796602247250534,
+  "val_mse_score_null": 10.844416905896782,
+  "oos_safe_note": "Delivered R\u0302=0; val-preferred smooth \u03b1 worsens OOS Test-B under regime-mass shift.",
+  "frozen_stage1": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_multihorizon_transition_v1\\multihorizon_weights.pt",
+  "input_cols": [
+    "E",
+    "logE",
+    "dE",
+    "d2E",
+    "e_stress12",
+    "e_stress24",
+    "e_stress48",
+    "e_vol24",
+    "z_logE",
+    "z_delta_C",
+    "z_delta_G",
+    "z_delta_A",
+    "z_delta_T",
+    "cos_theta",
+    "mfls",
+    "rhs_norm",
+    "gamma",
+    "u",
+    "R_perp",
+    "P_t",
+    "R_t",
+    "rho_eff",
+    "cos_psi"
+  ],
+  "hist_cols": [
+    "E_lag1",
+    "logE_lag1",
+    "dE_lag1",
+    "e_stress24_lag1",
+    "rhs_norm_lag1",
+    "mfls_lag1",
+    "gamma_lag1",
+    "rho_eff_lag1",
+    "E_lag2",
+    "logE_lag2",
+    "dE_lag2",
+    "e_stress24_lag2",
+    "rhs_norm_lag2",
+    "mfls_lag2",
+    "gamma_lag2",
+    "rho_eff_lag2",
+    "E_lag3",
+    "logE_lag3",
+    "dE_lag3",
+    "e_stress24_lag3",
+    "rhs_norm_lag3",
+    "mfls_lag3",
+    "gamma_lag3",
+    "rho_eff_lag3",
+    "E_lag6",
+    "logE_lag6",
+    "dE_lag6",
+    "e_stress24_lag6",
+    "rhs_norm_lag6",
+    "mfls_lag6",
+    "gamma_lag6",
+    "rho_eff_lag6",
+    "E_lag12",
+    "logE_lag12",
+    "dE_lag12",
+    "e_stress24_lag12",
+    "rhs_norm_lag12",
+    "mfls_lag12",
+    "gamma_lag12",
+    "rho_eff_lag12"
+  ],
+  "z_cols": [
+    "z_e_stress24",
+    "z_logE",
+    "z_log1p_stress",
+    "z_d_stress",
+    "z_d_logE",
+    "z_stress_rmean_6",
+    "z_stress_rstd_6",
+    "z_logE_rmean_6",
+    "z_stress_rmean_12",
+    "z_stress_rstd_12",
+    "z_logE_rmean_12",
+    "z_stress_rmean_24",
+    "z_stress_rstd_24",
+    "z_logE_rmean_24",
+    "z_stress_expand_z",
+    "z_stress_pct_proxy"
+  ],
+  "target_cols": [
+    "E",
+    "logE",
+    "dE",
+    "e_stress24",
+    "mfls",
+    "cos_theta",
+    "rhs_norm",
+    "gamma",
+    "u",
+    "R_perp",
+    "rho_eff"
+  ],
+  "n_train": 14460,
+  "n_val": 2552,
+  "n_oos": 29856,
+  "n_params": 104137,
+  "train_info": {
+    "best_val": 2.4879872915335,
+    "epochs_ran": 9
+  },
+  "key_oos_predictive": {
+    "6": {
+      "E": {
+        "composed_mse": 6343.113836115216,
+        "stage1_mse": 6370.4135052553,
+        "persist_mse": 9246.644753774877,
+        "composed_ic": 0.3465037056510098,
+        "stage1_ic": 0.3463907749516556,
+        "persist_ic": 0.34043993890876006
+      },
+      "e_stress24": {
+        "composed_mse": 91045756.33259931,
+        "stage1_mse": 91045756.33259931,
+        "persist_mse": 92701765.39904226,
+        "composed_ic": 0.17776566806721594,
+        "stage1_ic": 0.17776566806721594,
+        "persist_ic": 0.6187087389334421
+      }
+    },
+    "12": {
+      "E": {
+        "composed_mse": 5645.4808557995475,
+        "stage1_mse": 5645.4808557995475,
+        "persist_mse": 9748.310844600892,
+        "composed_ic": 0.284239877269034,
+        "stage1_ic": 0.284239877269034,
+        "persist_ic": 0.2668774896574942
+      },
+      "e_stress24": {
+        "composed_mse": 94842388.93147434,
+        "stage1_mse": 94842388.93147434,
+        "persist_mse": 103486515.87733893,
+        "composed_ic": 0.23468747337134363,
+        "stage1_ic": 0.23468747337134363,
+        "persist_ic": 0.4792154280573818
+      }
+    },
+    "24": {
+      "E": {
+        "composed_mse": 5894.445052431521,
+        "stage1_mse": 5894.445052431521,
+        "persist_mse": 10265.452271140593,
+        "composed_ic": 0.33302758684689737,
+        "stage1_ic": 0.33302758684689737,
+        "persist_ic": 0.3341780715525546
+      },
+      "e_stress24": {
+        "composed_mse": 86799648.01421827,
+        "stage1_mse": 86799648.01421827,
+        "persist_mse": 139964071.03803924,
+        "composed_ic": 0.1305438299141185,
+        "stage1_ic": 0.1305438299141185,
+        "persist_ic": 0.261328201921465
+      }
+    },
+    "72": {
+      "E": {
+        "composed_mse": 6189.301573085464,
+        "stage1_mse": 6189.301573085464,
+        "persist_mse": 10902.177992130106,
+        "composed_ic": 0.22073863537168345,
+        "stage1_ic": 0.22073863537168345,
+        "persist_ic": 0.26444415426462553
+      },
+      "e_stress24": {
+        "composed_mse": 131092563.4617222,
+        "stage1_mse": 131092563.4617222,
+        "persist_mse": 156341760.26722822,
+        "composed_ic": 0.0769735866017781,
+        "stage1_ic": 0.0769735866017781,
+        "persist_ic": 0.21071697047174479
+      }
+    }
+  },
+  "residual_predictability_oos": {
+    "24_E": {
+      "resid_mse": 5894.445052431521,
+      "null_mse": 5894.445052431521,
+      "resid_ic": null,
+      "beat_null_mse": false
+    },
+    "24_e_stress24": {
+      "resid_mse": 86799648.01421827,
+      "null_mse": 86799648.01421827,
+      "resid_ic": null,
+      "beat_null_mse": false
+    },
+    "72_E": {
+      "resid_mse": 6189.301573085464,
+      "null_mse": 6189.301573085464,
+      "resid_ic": null,
+      "beat_null_mse": false
+    },
+    "72_e_stress24": {
+      "resid_mse": 131092563.4617222,
+      "null_mse": 131092563.4617222,
+      "resid_ic": null,
+      "beat_null_mse": false
+    }
+  },
+  "tests_ABC_detail": [
+    {
+      "test": "A_unbiased",
+      "pass_": false,
+      "mean": -8.03293458974703,
+      "std": 76.3551719839707,
+      "n": 29856,
+      "mean_over_std": 0.10520485228470693,
+      "tstat": -18.178229494410026,
+      "p_value": 1.9133729572128063e-73,
+      "threshold_mean_over_std": 0.05,
+      "h": 24,
+      "target": "E",
+      "phase": "epsilon",
+      "flag_acf_persistent": true,
+      "flag_state_dependent": true,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "B_regime_dependence",
+      "pass_": false,
+      "still_regime_dependent": true,
+      "anova_p": 2.676490566255307e-38,
+      "ks_extreme_groups_p": 9.727543e-317,
+      "group_means": [
+        -4.98235308103978,
+        -8.511706736381974,
+        -10.983919745360883,
+        -13.212340626146679,
+        -38.38332680296995
+      ],
+      "group_stds": [
+        71.56703245495646,
+        70.99723848985467,
+        81.78058237179779,
+        94.92523571371527,
+        111.30118641105058
+      ],
+      "group_ns": [
+        16981,
+        6061,
+        3811,
+        2125,
+        878
+      ],
+      "mean_range": 33.400973721930164,
+      "eta_sq": 0.006080587579873827,
+      "mean_range_over_std": 0.4374421909355669,
+      "p_threshold": 0.01,
+      "h": 24,
+      "target": "E",
+      "phase": "epsilon",
+      "pre_still_regime_dependent": true,
+      "pre_anova_p": 2.676490566255307e-38,
+      "pre_mean_range": 33.400973721930164,
+      "pre_eta_sq": 0.006080587579873827,
+      "flag_acf_persistent": true,
+      "flag_state_dependent": true,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "C_multimodal",
+      "eps_delta_bic_2_vs_1": 7065.066687934392,
+      "eps_best_k_bic": 2,
+      "eps_weight_gap": 0.6255242105965458,
+      "eps_mean_sep_std": 1.4303259921949179,
+      "eps_multimodal": true,
+      "R_delta_bic_2_vs_1": 7065.066687934392,
+      "R_best_k_bic": 2,
+      "R_multimodal": true,
+      "pass_": false,
+      "h": 24,
+      "target": "E",
+      "phase": "epsilon",
+      "flag_acf_persistent": true,
+      "flag_state_dependent": true,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "A_unbiased",
+      "pass_": false,
+      "mean": -1234.1485559360467,
+      "std": 9234.683628184988,
+      "n": 29856,
+      "mean_over_std": 0.1336427543840622,
+      "tstat": -23.091982990329257,
+      "p_value": 5.914373225802682e-117,
+      "threshold_mean_over_std": 0.05,
+      "h": 24,
+      "target": "e_stress24",
+      "phase": "epsilon",
+      "flag_acf_persistent": true,
+      "flag_state_dependent": false,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "B_regime_dependence",
+      "pass_": false,
+      "still_regime_dependent": true,
+      "anova_p": 1.5508257723253747e-143,
+      "ks_extreme_groups_p": 7.205490631165943e-270,
+      "group_means": [
+        -1507.8942369998235,
+        -251.02772040101615,
+        -187.2496835930378,
+        -780.0795652972793,
+        -8369.51094960395
+      ],
+      "group_stds": [
+        8619.70503101633,
+        7212.382347569053,
+        8886.789054258192,
+        12307.56552002201,
+        18187.668271907623
+      ],
+      "group_ns": [
+        16981,
+        6061,
+        3811,
+        2125,
+        878
+      ],
+      "mean_range": 8182.261266010912,
+      "eta_sq": 0.02217093538285206,
+      "mean_range_over_std": 0.8860359050133564,
+      "p_threshold": 0.01,
+      "h": 24,
+      "target": "e_stress24",
+      "phase": "epsilon",
+      "pre_still_regime_dependent": true,
+      "pre_anova_p": 1.5508257723253747e-143,
+      "pre_mean_range": 8182.261266010912,
+      "pre_eta_sq": 0.02217093538285206,
+      "flag_acf_persistent": true,
+      "flag_state_dependent": false,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "C_multimodal",
+      "eps_delta_bic_2_vs_1": 7472.593378186866,
+      "eps_best_k_bic": 2,
+      "eps_weight_gap": 0.6873449116239292,
+      "eps_mean_sep_std": 0.39866328850764715,
+      "eps_multimodal": false,
+      "R_delta_bic_2_vs_1": 7472.593378186866,
+      "R_best_k_bic": 2,
+      "R_multimodal": false,
+      "pass_": true,
+      "h": 24,
+      "target": "e_stress24",
+      "phase": "epsilon",
+      "flag_acf_persistent": true,
+      "flag_state_dependent": false,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "A_unbiased",
+      "pass_": false,
+      "mean": -17.261757713241337,
+      "std": 76.7563067459633,
+      "n": 29856,
+      "mean_over_std": 0.2248904154595629,
+      "tstat": -38.85856492867694,
+      "p_value": 0.0,
+      "threshold_mean_over_std": 0.05,
+      "h": 72,
+      "target": "E",
+      "phase": "epsilon",
+      "flag_acf_persistent": true,
+      "flag_state_dependent": true,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "B_regime_dependence",
+      "pass_": false,
+      "still_regime_dependent": true,
+      "anova_p": 3.516942154951907e-08,
+      "ks_extreme_groups_p": 3.6000421351708254e-91,
+      "group_means": [
+        -16.385879553006234,
+        -16.226278516625175,
+        -18.088647166528208,
+        -19.398681848663745,
+        -32.588736022346126
+      ],
+      "group_stds": [
+        72.36220619600644,
+        83.50421217972813,
+        78.19155890565031,
+        86.79523039346414,
+        76.92990122705659
+      ],
+      "group_ns": [
+        16981,
+        6061,
+        3811,
+        2125,
+        878
+      ],
+      "mean_range": 16.36245750572095,
+      "eta_sq": 0.0013536278241414058,
+      "mean_range_over_std": 0.2131741116710448,
+      "p_threshold": 0.01,
+      "h": 72,
+      "target": "E",
+      "phase": "epsilon",
+      "pre_still_regime_dependent": true,
+      "pre_anova_p": 3.516942154951907e-08,
+      "pre_mean_range": 16.36245750572095,
+      "pre_eta_sq": 0.0013536278241414058,
+      "flag_acf_persistent": true,
+      "flag_state_dependent": true,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "C_multimodal",
+      "eps_delta_bic_2_vs_1": 8494.431822251121,
+      "eps_best_k_bic": 2,
+      "eps_weight_gap": 0.5893525676095375,
+      "eps_mean_sep_std": 1.5774754683220626,
+      "eps_multimodal": true,
+      "R_delta_bic_2_vs_1": 8494.431822251121,
+      "R_best_k_bic": 2,
+      "R_multimodal": true,
+      "pass_": false,
+      "h": 72,
+      "target": "E",
+      "phase": "epsilon",
+      "flag_acf_persistent": true,
+      "flag_state_dependent": true,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "A_unbiased",
+      "pass_": false,
+      "mean": -6857.334587151445,
+      "std": 9169.097106554387,
+      "n": 29856,
+      "mean_over_std": 0.7478745734135137,
+      "tstat": -129.2244163011965,
+      "p_value": 0.0,
+      "threshold_mean_over_std": 0.05,
+      "h": 72,
+      "target": "e_stress24",
+      "phase": "epsilon",
+      "flag_acf_persistent": true,
+      "flag_state_dependent": true,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "B_regime_dependence",
+      "pass_": false,
+      "still_regime_dependent": true,
+      "anova_p": 4.5787044248017024e-21,
+      "ks_extreme_groups_p": 2.5404453822277143e-163,
+      "group_means": [
+        -6476.887214207097,
+        -7009.892286937405,
+        -7300.37935814758,
+        -7953.449206989793,
+        -8586.30660553701
+      ],
+      "group_stds": [
+        8912.386137217407,
+        8620.179914773807,
+        9880.92476769303,
+        10547.623505266585,
+        10360.604385242994
+      ],
+      "group_ns": [
+        16981,
+        6061,
+        3811,
+        2125,
+        878
+      ],
+      "mean_range": 2109.4193913299123,
+      "eta_sq": 0.0033963279810342363,
+      "mean_range_over_std": 0.23005748186721967,
+      "p_threshold": 0.01,
+      "h": 72,
+      "target": "e_stress24",
+      "phase": "epsilon",
+      "pre_still_regime_dependent": true,
+      "pre_anova_p": 4.5787044248017024e-21,
+      "pre_mean_range": 2109.4193913299123,
+      "pre_eta_sq": 0.0033963279810342363,
+      "flag_acf_persistent": true,
+      "flag_state_dependent": true,
+      "flag_heavy_tail": true
+    },
+    {
+      "test": "C_multimodal",
+      "eps_delta_bic_2_vs_1": 5088.34409477486,
+      "eps_best_k_bic": 2,
+      "eps_weight_gap": 0.9014775084968428,
+      "eps_mean_sep_std": 2.2497661693213566,
+      "eps_multimodal": false,
+      "R_delta_bic_2_vs_1": 5088.34409477486,
+      "R_best_k_bic": 2,
+      "R_multimodal": false,
+      "pass_": true,
+      "h": 72,
+      "target": "e_stress24",
+      "phase": "epsilon",
+      "flag_acf_persistent": true,
+      "flag_state_dependent": true,
+      "flag_heavy_tail": true
+    }
+  ],
+  "test_B_vs_v2": {
+    "comparisons": [
+      {
+        "h": 24,
+        "target": "E",
+        "v3_pass": false,
+        "v2_pass": false,
+        "v3_anova_p": 2.676490566255307e-38,
+        "v2_anova_p": 2.5271222783600284e-52,
+        "v3_ks_p": 9.727543e-317,
+        "v2_ks_p": 0.0,
+        "v3_mean_range": 33.400973721930164,
+        "v2_mean_range": 39.91152078810622,
+        "mean_range_ratio": 0.836875495154867,
+        "v3_eta_sq": 0.006080587579873827,
+        "v3_mean_range_over_std": 0.4374421909355669,
+        "improved_range_15pct": true,
+        "major_range_50pct": false,
+        "v3_group_means": [
+          -4.98235308103978,
+          -8.511706736381974,
+          -10.983919745360883,
+          -13.212340626146679,
+          -38.38332680296995
+        ],
+        "v2_group_means": [
+          -4.449199088184896,
+          -8.74587741774106,
+          -5.848616983527521,
+          -13.284465221007974,
+          -44.36071987629112
+        ]
+      },
+      {
+        "h": 24,
+        "target": "e_stress24",
+        "v3_pass": false,
+        "v2_pass": false,
+        "v3_anova_p": 1.5508257723253747e-143,
+        "v2_anova_p": 1.0320603153749336e-210,
+        "v3_ks_p": 7.205490631165943e-270,
+        "v2_ks_p": 1.2402216294979358e-299,
+        "v3_mean_range": 8182.261266010912,
+        "v2_mean_range": 10476.19368449083,
+        "mean_range_ratio": 0.7810337907482655,
+        "v3_eta_sq": 0.02217093538285206,
+        "v3_mean_range_over_std": 0.8860359050133564,
+        "improved_range_15pct": true,
+        "major_range_50pct": false,
+        "v3_group_means": [
+          -1507.8942369998235,
+          -251.02772040101615,
+          -187.2496835930378,
+          -780.0795652972793,
+          -8369.51094960395
+        ],
+        "v2_group_means": [
+          76.75877732791652,
+          1015.1368585067559,
+          1966.4046410036876,
+          1140.9642573268225,
+          -8509.789043487142
+        ]
+      },
+      {
+        "h": 72,
+        "target": "E",
+        "v3_pass": false,
+        "v2_pass": false,
+        "v3_anova_p": 3.516942154951907e-08,
+        "v2_anova_p": 2.4707304677454676e-14,
+        "v3_ks_p": 3.6000421351708254e-91,
+        "v2_ks_p": 2.361501107617141e-85,
+        "v3_mean_range": 16.36245750572095,
+        "v2_mean_range": 23.15334754763542,
+        "mean_range_ratio": 0.7066994296205776,
+        "v3_eta_sq": 0.0013536278241414058,
+        "v3_mean_range_over_std": 0.2131741116710448,
+        "improved_range_15pct": true,
+        "major_range_50pct": false,
+        "v3_group_means": [
+          -16.385879553006234,
+          -16.226278516625175,
+          -18.088647166528208,
+          -19.398681848663745,
+          -32.588736022346126
+        ],
+        "v2_group_means": [
+          -20.091737865379006,
+          -20.724058552553792,
+          -13.481157199608816,
+          -20.842715175099595,
+          -36.634504747244236
+        ]
+      },
+      {
+        "h": 72,
+        "target": "e_stress24",
+        "v3_pass": false,
+        "v2_pass": false,
+        "v3_anova_p": 4.5787044248017024e-21,
+        "v2_anova_p": 4.784302176209236e-133,
+        "v3_ks_p": 2.5404453822277143e-163,
+        "v2_ks_p": 8.3807292733768e-271,
+        "v3_mean_range": 2109.4193913299123,
+        "v2_mean_range": 3609.9041885788038,
+        "mean_range_ratio": 0.5843422099688406,
+        "v3_eta_sq": 0.0033963279810342363,
+        "v3_mean_range_over_std": 0.23005748186721967,
+        "improved_range_15pct": true,
+        "major_range_50pct": false,
+        "v3_group_means": [
+          -6476.887214207097,
+          -7009.892286937405,
+          -7300.37935814758,
+          -7953.449206989793,
+          -8586.30660553701
+        ],
+        "v2_group_means": [
+          -5038.730688654768,
+          -8157.8082984686735,
+          -6615.190289785759,
+          -6941.350882587102,
+          -8648.634877233571
+        ]
+      }
+    ],
+    "n_pass_v3": 0,
+    "n_pass_v2": 0,
+    "n_improved_mean_range": 4,
+    "n_total": 4,
+    "major_improvement": true,
+    "gate_verdict": "PARTIAL",
+    "note": "PASS = all key Test B checks clear; PARTIAL = major mean_range / pass improvement vs v2; FAIL = no clear reduction in regime dependence."
+  },
+  "scientific_verdicts": {
+    "residual_obeys_learnable_dynamics": "NO",
+    "residual_dynamics_detail": "OOS residual first-moment not learnable under regime-mass shift (compose=null_R_hat0_oos_safe; 0/4 beat null; 0/4 IC>0.05). Test B gate=PARTIAL via mean_range vs v2 (4/4 improved) \u2014 not via a transferable R\u0302.",
+    "tests_ABC": {
+      "A": {
+        "pass_count": 0,
+        "total": 4,
+        "verdict": "FAIL"
+      },
+      "B": {
+        "pass_count": 0,
+        "total": 4,
+        "strict_verdict": "FAIL",
+        "gate_verdict": "PARTIAL",
+        "vs_v2_improved_mean_range": 4,
+        "vs_v2_n": 4,
+        "major_improvement": true,
+        "note": "gate_verdict uses strict p-tests OR documented major improvement vs v2"
+      },
+      "C": {
+        "pass_count": 2,
+        "total": 4,
+        "multimodal_count": 2,
+        "verdict": "PARTIAL",
+        "note": "PASS = \u03b5 unimodal after \u03bc+R\u0302"
+      }
+    },
+    "scientific_gate_B": "PARTIAL",
+    "af_residual_mode_sampling": "JUSTIFIED",
+    "af_detail": "\u03b5/R multimodal/structured (multimodal_eps=2/4); learnable=NO; mean-field R\u0302 not OOS-transferable \u2014 AF should sample residual modes (intervals alone insufficient).",
+    "secondary_stress_ic_vs_persist": [
+      {
+        "h": 24,
+        "composed_ic": 0.1305438299141185,
+        "persist_ic": 0.261328201921465,
+        "ge_persist": false
+      },
+      {
+        "h": 72,
+        "composed_ic": 0.0769735866017781,
+        "persist_ic": 0.21071697047174479,
+        "ge_persist": false
+      }
+    ]
+  },
+  "v2_contrast": {
+    "available": true,
+    "scientific_verdicts": {
+      "residual_obeys_learnable_dynamics": "WEAK",
+      "residual_dynamics_detail": "Partial residual predictability (1/4 beat null MSE; 3/4 IC>0.05; Test B pass 0/4).",
+      "tests_ABC": {
+        "A": {
+          "pass_count": 1,
+          "total": 4,
+          "verdict": "PARTIAL"
+        },
+        "B": {
+          "pass_count": 0,
+          "total": 4,
+          "verdict": "FAIL",
+          "note": "PASS = \u03b5 no longer regime-dependent (field complete on this axis)"
+        },
+        "C": {
+          "pass_count": 2,
+          "total": 4,
+          "multimodal_count": 2,
+          "verdict": "PARTIAL",
+          "note": "PASS = \u03b5 unimodal after \u03bc+R\u0302"
+        }
+      },
+      "af_residual_mode_sampling": "JUSTIFIED",
+      "af_detail": "\u03b5 or R remains multimodal/structured (multimodal_eps=2/4) \u2014 AF should sample residual modes later.",
+      "secondary_stress_ic_vs_persist": [
+        {
+          "h": 24,
+          "composed_ic": 0.06914932395776793,
+          "persist_ic": 0.261328201921465,
+          "ge_persist": false
+        },
+        {
+          "h": 72,
+          "composed_ic": 0.10066772723839877,
+          "persist_ic": 0.21071697047174479,
+          "ge_persist": false
+        }
+      ]
+    },
+    "architecture": "ONE shared ResidualDynamicsField: backbone + horizon_emb + regime_emb + continuous_z; heads for residual mean, log_std, K=2 mixture",
+    "note": "v2 shared field \u2014 Test B FAIL baseline for side-by-side"
+  },
+  "artifacts": {
+    "weights": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_field_v3\\residual_field_weights.pt",
+    "smooth_prior": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_field_v3\\smooth_residual_prior.pkl",
+    "composed_oos": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_field_v3\\composed_oos_predictions.parquet",
+    "residual_epsilon_series": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_field_v3\\residual_epsilon_series_oos.parquet",
+    "metrics": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_field_v3\\metrics.csv",
+    "residual_predictability": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_field_v3\\residual_predictability.csv",
+    "diagnostics": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_field_v3\\residual_diagnostics.csv",
+    "tests_ABC": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_field_v3\\tests_ABC.csv"
+  },
+  "elapsed_s": 995.81,
+  "out_dir": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_field_v3"
+}

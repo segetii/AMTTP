@@ -1,0 +1,43 @@
+====================================================================================================
+  CANONICAL RESIDUAL FIELD v2 — STAGE 2
+  X_{t+h} = μ_h(X_t) + R(X_t, h)
+====================================================================================================
+  TRAIN_START=2021-01-01  TEST_START=2023-01-01
+  train=14,465  val=2,553  oos=29,856
+  architecture: ONE shared net + horizon/regime emb + continuous z  params=46,526
+  horizons=[6, 12, 24, 72]  k_mix=2
+  frozen Stage-1: C:\amttp\research\adaptive-friction\pipeline\results\canonical_multihorizon_transition_v1\multihorizon_weights.pt
+
+  PRIMARY Q: Does residual obey learnable dynamics?
+  → WEAK
+  Partial residual predictability (1/4 beat null MSE; 3/4 IC>0.05; Test B pass 0/4).
+
+  Residual predictability OOS (R̂ vs R_true; null = R̂=0):
+    H=24 E: R_mse=5898/5894(null)  IC=+0.102  beat_null=False
+    H=24 e_stress24: R_mse=8.734e+07/8.68e+07(null)  IC=+0.300  beat_null=False
+    H=72 E: R_mse=6262/6189(null)  IC=+0.133  beat_null=False
+    H=72 e_stress24: R_mse=1.236e+08/1.311e+08(null)  IC=-0.026  beat_null=True
+
+  Tests A/B/C (on ε = X - (μ+R̂)):
+    A Unbiased:          PARTIAL  (1/4)
+    B Regime-dependence: FAIL  (0/4)  [PASS ⇒ field removed regime structure]
+    C Multimodal:        PARTIAL  (unimodal passes 2/4; multimodal=2)
+
+  AF residual-mode sampling: JUSTIFIED
+  ε or R remains multimodal/structured (multimodal_eps=2/4) — AF should sample residual modes later.
+
+  Predictive OOS (secondary — composed vs Stage-1 vs persistence):
+    H=6 E: mse=5815/6370/9247  ic=+0.296/+0.346/+0.340
+    H=6 e_stress24: mse=8.975e+07/9.105e+07/9.27e+07  ic=+0.366/+0.178/+0.619
+    H=12 E: mse=5653/5645/9748  ic=+0.262/+0.284/+0.267
+    H=12 e_stress24: mse=9.423e+07/9.484e+07/1.035e+08  ic=+0.384/+0.235/+0.479
+    H=24 E: mse=5898/5894/1.027e+04  ic=+0.315/+0.333/+0.334
+    H=24 e_stress24: mse=8.734e+07/8.68e+07/1.4e+08  ic=+0.069/+0.131/+0.261
+    H=72 E: mse=6262/6189/1.09e+04  ic=+0.232/+0.221/+0.264
+    H=72 e_stress24: mse=1.236e+08/1.311e+08/1.563e+08  ic=+0.101/+0.077/+0.211
+
+  Contrast vs hard-split v1:
+    v1 architecture=five_regime_residual_nets + multihorizon_heads  verdict=FAIL
+    v2 = shared regime-conditioned Residual Dynamics Field (not a correction layer)
+  OUT: C:\amttp\research\adaptive-friction\pipeline\results\canonical_residual_field_v2
+====================================================================================================

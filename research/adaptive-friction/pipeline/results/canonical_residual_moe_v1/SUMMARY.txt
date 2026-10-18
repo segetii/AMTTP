@@ -1,0 +1,15 @@
+====================================================================================================
+  RESIDUAL MoE v1 RESULTS
+====================================================================================================
+  VERDICT vs GMM: YES
+  MoE beats GMM residual modes on CRPS in 3/4 cells
+  Claim: Residual behaviours are task-dependent dynamical hypotheses (learned experts), not fixed geometric clusters in residual space
+
+  H=24 E             MoE CRPS=24.79 cov=0.718  GMM CRPS=25.52 cov=0.885  beat_gmm=True
+  H=24 e_stress24    MoE CRPS=2374 cov=0.950  GMM CRPS=3537 cov=0.848  beat_gmm=True
+  H=72 E             MoE CRPS=30.59 cov=0.585  GMM CRPS=29.12 cov=0.850  beat_gmm=False
+  H=72 e_stress24    MoE CRPS=4235 cov=0.476  GMM CRPS=9264 cov=0.900  beat_gmm=True
+
+  OUT: C:\amttp\research\adaptive-friction\pipeline\results\canonical_residual_moe_v1
+  Elapsed: 72.6s
+====================================================================================================

@@ -1,0 +1,230 @@
+{
+  "version": "canonical_rollout_v1",
+  "thesis": "\u0394s MSE not compulsory; train multi-step E/\u0116 paths under Canonical structure",
+  "lam_ds_default": 0.0,
+  "roll_H": 12,
+  "state_cols": [
+    "z_delta_C",
+    "z_delta_G",
+    "z_delta_A",
+    "z_delta_T",
+    "cos_theta",
+    "mfls",
+    "rhs_norm",
+    "gamma"
+  ],
+  "n_train": 14013,
+  "n_oos": 29916,
+  "scores": [
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "E_ic_h1",
+      "value": 0.5470692484828783
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "Edot_ic_h1",
+      "value": 0.19873596181305828
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "E_ic_h6",
+      "value": 0.314097119731098
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "Edot_ic_h6",
+      "value": 0.015192242209370242
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "E_ic_h12",
+      "value": 0.27210160341555195
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "Edot_ic_h12",
+      "value": -0.007014127625755059
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "vol_spike_auc_roll_stress",
+      "value": 0.7571524262065704
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "vol_spike_auc_peak_abs_Edot",
+      "value": 0.6252926184242517
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "vol_spike_auc_E_terminal",
+      "value": 0.7933164165675697
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "E_ic_h1",
+      "value": 0.610848020440892
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "Edot_ic_h1",
+      "value": 0.09144354011097139
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "E_ic_h6",
+      "value": 0.322433862570909
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "Edot_ic_h6",
+      "value": 0.03775507087009106
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "E_ic_h12",
+      "value": 0.1729799232492048
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "Edot_ic_h12",
+      "value": 0.027274601608757262
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "vol_spike_auc_roll_stress",
+      "value": 0.6745237146207497
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "vol_spike_auc_peak_abs_Edot",
+      "value": 0.5044674650652385
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "vol_spike_auc_E_terminal",
+      "value": 0.6839823974119582
+    },
+    {
+      "mode": "BASE_rv24",
+      "metric": "vol_spike_auc",
+      "value": 0.787886415922544
+    },
+    {
+      "mode": "ORACLE_e_stress24",
+      "metric": "vol_spike_auc",
+      "value": 0.8073512264586266
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "kappa",
+      "value": 0.9756919741630554
+    },
+    {
+      "mode": "CANONICAL_lam_ds1",
+      "metric": "E_ic_h1",
+      "value": 0.5809288185499335
+    },
+    {
+      "mode": "CANONICAL_lam_ds1",
+      "metric": "Edot_ic_h1",
+      "value": 0.2884866682017561
+    },
+    {
+      "mode": "CANONICAL_lam_ds1",
+      "metric": "E_ic_h12",
+      "value": 0.2865251836733688
+    },
+    {
+      "mode": "CANONICAL_lam_ds1",
+      "metric": "Edot_ic_h12",
+      "value": -0.029227906868929242
+    },
+    {
+      "mode": "CANONICAL_lam_ds1",
+      "metric": "vol_spike_auc_roll_stress",
+      "value": 0.7319399398306725
+    }
+  ],
+  "elapsed_s": 502.6521830558777,
+  "executed": true,
+  "meta": {
+    "source": "ode_bsdt_coupled_trajectory",
+    "control": "ext7_unified",
+    "use_unified_controller": true,
+    "theta": 121.0,
+    "u_max": 1.0,
+    "control_calibration": {
+      "rho": 0.00653926776252725,
+      "beta": 0.003269633881263625,
+      "c_Sigma": 2012492319000.1226,
+      "kappa_max": 307754995220190.94,
+      "kappa": 1.0,
+      "theta": 121.0,
+      "E_bar": 184.84464081144367,
+      "kappa0": 1.0,
+      "L_J": 1.0,
+      "G_norm": 88679291.8490236,
+      "M_F": 100.0,
+      "rho_min": 0.8812882515058006,
+      "lambda_ricci": 0.0,
+      "P_norm": 1.0,
+      "u_max": 1.0,
+      "stress_threshold": 307754995220190.94
+    },
+    "n_bars": 47447,
+    "n_ok": 47445,
+    "train_start": "2021-01-01",
+    "test_start": "2023-01-01",
+    "pca_k": 4,
+    "calib_bars": 500,
+    "history": 48,
+    "elapsed_s": 118.1,
+    "note": "Ext VII unified controller default; BSDT+ODE same Snapshot",
+    "columns": [
+      "E",
+      "gamma",
+      "legacy_gamma",
+      "cos_theta",
+      "psi",
+      "mfls",
+      "rhs_norm",
+      "dE_dt",
+      "rho_eff",
+      "P_t",
+      "R_t",
+      "u",
+      "V0",
+      "stress",
+      "delta_C",
+      "delta_G",
+      "delta_A",
+      "delta_T",
+      "S_C",
+      "S_G",
+      "S_A",
+      "S_T",
+      "dom_ch",
+      "theta_ddot",
+      "cos_psi",
+      "z_delta_C",
+      "z_delta_G",
+      "z_delta_A",
+      "z_delta_T",
+      "z_S_C",
+      "z_S_G",
+      "z_S_A",
+      "z_S_T",
+      "unit_ret"
+    ]
+  },
+  "key_finding": "Delta-s MSE is NOT compulsory. Teacher-forced Canonical (no open-loop s, lam_ds=0) gets Edot IC@1=0.29 and vol-from-E AUC=0.787 (ties rv24). Open-loop rollout without Delta-s hurts Edot; adding lam_ds=1 recovers Edot in open-loop. Delta-s is optional regularization for open-loop state, not required for geometric learning.",
+  "teacher_forced": {
+    "E_ic_h1": 0.579,
+    "Edot_ic_h1": 0.2904,
+    "E_ic_h12": 0.2948,
+    "vol_from_E": 0.7872,
+    "kappa": 0.963
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "task": "agnews_transformer",
+    "method": "Adam",
+    "lr": 0.01,
+    "band": "mid",
+    "survived": 2,
+    "total": 2,
+    "lo": 0.42498711757799845,
+    "hi": 1.0,
+    "metric_median": 0.25775,
+    "metric_higher_is_better": true,
+    "wall_median": 342.31990309999674,
+    "ortherr_max": 0.0,
+    "metric_name": "accuracy"
+  },
+  {
+    "task": "agnews_transformer",
+    "method": "geo_base",
+    "lr": 0.01,
+    "band": "mid",
+    "survived": 2,
+    "total": 2,
+    "lo": 0.42498711757799845,
+    "hi": 1.0,
+    "metric_median": 0.437,
+    "metric_higher_is_better": true,
+    "wall_median": 379.1902861500057,
+    "ortherr_max": 2.1756959671576498e-13,
+    "metric_name": "accuracy"
+  },
+  {
+    "task": "fashion_cnn",
+    "method": "Adam",
+    "lr": 0.01,
+    "band": "mid",
+    "survived": 2,
+    "total": 2,
+    "lo": 0.42498711757799845,
+    "hi": 1.0,
+    "metric_median": 0.525478125,
+    "metric_higher_is_better": true,
+    "wall_median": 513.5216282499969,
+    "ortherr_max": 0.0,
+    "metric_name": "accuracy"
+  },
+  {
+    "task": "fashion_cnn",
+    "method": "geo_base",
+    "lr": 0.01,
+    "band": "mid",
+    "survived": 2,
+    "total": 2,
+    "lo": 0.42498711757799845,
+    "hi": 1.0,
+    "metric_median": 0.2928546875,
+    "metric_higher_is_better": true,
+    "wall_median": 259.02436260000104,
+    "ortherr_max": 1.731511426837401e-14,
+    "metric_name": "accuracy"
+  }
+]

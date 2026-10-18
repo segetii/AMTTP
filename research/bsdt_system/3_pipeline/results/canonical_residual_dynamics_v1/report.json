@@ -1,0 +1,300 @@
+{
+  "version": "canonical_residual_dynamics_v1",
+  "stage": 2,
+  "train_start": "2021-01-01",
+  "test_start": "2023-01-01",
+  "horizons": [
+    6,
+    12,
+    24,
+    72
+  ],
+  "n_regimes": 5,
+  "regime_edges": [
+    75.6954607845441,
+    830.4168291799506,
+    1746.0604306889531,
+    3704.893238504217,
+    10782.550718109529,
+    10945676.909762383
+  ],
+  "architecture": "five_regime_residual_nets + multihorizon_heads",
+  "frozen_stage1": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_multihorizon_transition_v1\\multihorizon_weights.pt",
+  "input_cols": [
+    "E",
+    "logE",
+    "dE",
+    "d2E",
+    "e_stress12",
+    "e_stress24",
+    "e_stress48",
+    "e_vol24",
+    "z_logE",
+    "z_delta_C",
+    "z_delta_G",
+    "z_delta_A",
+    "z_delta_T",
+    "cos_theta",
+    "mfls",
+    "rhs_norm",
+    "gamma",
+    "u",
+    "R_perp",
+    "P_t",
+    "R_t",
+    "rho_eff",
+    "cos_psi"
+  ],
+  "hist_cols": [
+    "E_lag1",
+    "logE_lag1",
+    "dE_lag1",
+    "e_stress24_lag1",
+    "E_lag3",
+    "logE_lag3",
+    "dE_lag3",
+    "e_stress24_lag3",
+    "E_lag6",
+    "logE_lag6",
+    "dE_lag6",
+    "e_stress24_lag6"
+  ],
+  "target_cols": [
+    "E",
+    "logE",
+    "dE",
+    "e_stress24",
+    "mfls",
+    "cos_theta",
+    "rhs_norm",
+    "gamma",
+    "u",
+    "R_perp",
+    "rho_eff"
+  ],
+  "n_train": 14465,
+  "n_val": 2553,
+  "n_oos": 29856,
+  "train_infos": [
+    {
+      "best_val": 0.9643393754959106,
+      "epochs_ran": 14,
+      "skipped": false
+    },
+    {
+      "best_val": 1.1464551538228989,
+      "epochs_ran": 12,
+      "skipped": false
+    },
+    {
+      "best_val": 1.2524545788764954,
+      "epochs_ran": 12,
+      "skipped": false
+    },
+    {
+      "best_val": 1.3315894305706024,
+      "epochs_ran": 12,
+      "skipped": false
+    },
+    {
+      "best_val": 4.16551548242569,
+      "epochs_ran": 16,
+      "skipped": false
+    }
+  ],
+  "residual_alphas": {
+    "6": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "12": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "24": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "72": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "hard_gate": {
+    "verdict": "FAIL",
+    "detail": "Hard gate FAILED on stress IC vs persistence \u2014 not ready for AF.",
+    "checks": [
+      {
+        "h": 24,
+        "target": "E",
+        "gate": "E_mse_no_degrade",
+        "pass_": false,
+        "corrected_mse": 5910.66853401586,
+        "stage1_mse": 5894.445052431521
+      },
+      {
+        "h": 24,
+        "target": "e_stress24",
+        "gate": "stress_ic_ge_persist",
+        "pass_": false,
+        "corrected_ic": 0.2346011010613779,
+        "persist_ic": 0.261328201921465
+      },
+      {
+        "h": 72,
+        "target": "E",
+        "gate": "E_mse_no_degrade",
+        "pass_": false,
+        "corrected_mse": 6226.507824658962,
+        "stage1_mse": 6189.301573085464
+      },
+      {
+        "h": 72,
+        "target": "e_stress24",
+        "gate": "stress_ic_ge_persist",
+        "pass_": false,
+        "corrected_ic": 0.15410782637140227,
+        "persist_ic": 0.21071697047174479
+      }
+    ],
+    "stress_ic_failed": true
+  },
+  "residual_structure": "STRUCTURED",
+  "af_residual_sampling": "LATER",
+  "af_rationale": "Hard gate FAIL \u2014 do not proceed to AF despite residual structure. Post-correction residuals remain structured (multimodal=2, heavy_tail=4, acf=4, state_dep=4) \u2014 Stage-3 residual-sampling AF is justified if hard gate passes.",
+  "key_oos": {
+    "6": {
+      "E": {
+        "corrected_mse": 5734.549306733209,
+        "stage1_mse": 6370.4135052553,
+        "persist_mse": 9246.644753774877,
+        "corrected_mae": 30.957848358430198,
+        "stage1_mae": 36.45244335751738,
+        "corrected_ic": 0.2955306165439936,
+        "stage1_ic": 0.3463907749516556,
+        "persist_ic": 0.34043993890876006
+      },
+      "e_stress24": {
+        "corrected_mse": 84628425.75466804,
+        "stage1_mse": 91045756.33259931,
+        "persist_mse": 92701765.39904226,
+        "corrected_mae": 2836.896596984755,
+        "stage1_mae": 3242.9413580091286,
+        "corrected_ic": 0.19535760402132737,
+        "stage1_ic": 0.17776566806721594,
+        "persist_ic": 0.6187087389334421
+      }
+    },
+    "12": {
+      "E": {
+        "corrected_mse": 5659.318685702564,
+        "stage1_mse": 5645.4808557995475,
+        "persist_mse": 9748.310844600892,
+        "corrected_mae": 34.341852356490215,
+        "stage1_mae": 36.69924498253194,
+        "corrected_ic": 0.2849069499350472,
+        "stage1_ic": 0.284239877269034,
+        "persist_ic": 0.2668774896574942
+      },
+      "e_stress24": {
+        "corrected_mse": 101510520.54293402,
+        "stage1_mse": 94842388.93147434,
+        "persist_mse": 103486515.87733893,
+        "corrected_mae": 3267.136595097792,
+        "stage1_mae": 3682.1892655949105,
+        "corrected_ic": 0.2472865867384088,
+        "stage1_ic": 0.23468747337134363,
+        "persist_ic": 0.4792154280573818
+      }
+    },
+    "24": {
+      "E": {
+        "corrected_mse": 5910.66853401586,
+        "stage1_mse": 5894.445052431521,
+        "persist_mse": 10265.452271140593,
+        "corrected_mae": 39.90305302845233,
+        "stage1_mae": 39.94608817798911,
+        "corrected_ic": 0.32013147621269034,
+        "stage1_ic": 0.33302758684689737,
+        "persist_ic": 0.3341780715525546
+      },
+      "e_stress24": {
+        "corrected_mse": 88279369.12636109,
+        "stage1_mse": 86799648.01421827,
+        "persist_mse": 139964071.03803924,
+        "corrected_mae": 3028.8449370294134,
+        "stage1_mae": 3301.9313781973015,
+        "corrected_ic": 0.2346011010613779,
+        "stage1_ic": 0.1305438299141185,
+        "persist_ic": 0.261328201921465
+      }
+    },
+    "72": {
+      "E": {
+        "corrected_mse": 6226.507824658962,
+        "stage1_mse": 6189.301573085464,
+        "persist_mse": 10902.177992130106,
+        "corrected_mae": 46.91108967378149,
+        "stage1_mae": 46.79017526010259,
+        "corrected_ic": 0.200945244738297,
+        "stage1_ic": 0.22073863537168345,
+        "persist_ic": 0.26444415426462553
+      },
+      "e_stress24": {
+        "corrected_mse": 130780307.68074699,
+        "stage1_mse": 131092563.4617222,
+        "persist_mse": 156341760.26722822,
+        "corrected_mae": 7691.78781671967,
+        "stage1_mae": 8264.733836638985,
+        "corrected_ic": 0.15410782637140227,
+        "stage1_ic": 0.0769735866017781,
+        "persist_ic": 0.21071697047174479
+      }
+    }
+  },
+  "artifacts": {
+    "residual_weights": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_dynamics_v1\\residual_weights.pt",
+    "corrected_oos": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_dynamics_v1\\corrected_oos_predictions.parquet",
+    "residual_series": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_dynamics_v1\\residual_series_oos.parquet",
+    "metrics": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_dynamics_v1\\metrics.csv",
+    "diagnostics": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_dynamics_v1\\residual_diagnostics.csv"
+  },
+  "elapsed_s": 89.39,
+  "out_dir": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_dynamics_v1"
+}

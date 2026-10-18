@@ -1,0 +1,342 @@
+{
+  "version": "canonical_parity_reg_v1",
+  "thesis": "Parity is a structural prior/regularizer on Canonical reduced state s, not a price predictor. L = L_energy/regime + \u03bb L_parity.",
+  "setup": {
+    "teacher_forced": true,
+    "lam_ds": 0.0,
+    "lam_parity": 0.1,
+    "state_cols": [
+      "z_delta_C",
+      "z_delta_G",
+      "z_delta_A",
+      "z_delta_T",
+      "cos_theta",
+      "mfls",
+      "rhs_norm",
+      "gamma"
+    ],
+    "train_start": "2021-01-01",
+    "test_start": "2023-01-01",
+    "n_train": 14012,
+    "n_va": 3504,
+    "n_oos": 29927,
+    "epochs": 40
+  },
+  "ablations": [
+    "baseline",
+    "L_parity",
+    "parity_aug",
+    "L_parity_plus_aug"
+  ],
+  "scores": [
+    {
+      "mode": "baseline",
+      "metric": "E_ic",
+      "value": 0.4937427923421113
+    },
+    {
+      "mode": "baseline",
+      "metric": "Edot_ic",
+      "value": 0.38158988578752967
+    },
+    {
+      "mode": "baseline",
+      "metric": "vol_spike_auc",
+      "value": 0.70157766689215
+    },
+    {
+      "mode": "baseline",
+      "metric": "vol_spike_auc_from_E",
+      "value": 0.7873298331037152
+    },
+    {
+      "mode": "baseline",
+      "metric": "F_odd_resid_mean",
+      "value": 2.9897781301322284
+    },
+    {
+      "mode": "baseline",
+      "metric": "alpha_even_resid_mean",
+      "value": 0.4232531683170474
+    },
+    {
+      "mode": "baseline",
+      "metric": "U_odd_resid_mean",
+      "value": 0.23552699877133515
+    },
+    {
+      "mode": "baseline",
+      "metric": "E_even_resid_mean",
+      "value": 0.7309452370904568
+    },
+    {
+      "mode": "baseline",
+      "metric": "kappa",
+      "value": 0.9780200123786926
+    },
+    {
+      "mode": "L_parity",
+      "metric": "E_ic",
+      "value": 0.5837401328687993
+    },
+    {
+      "mode": "L_parity",
+      "metric": "Edot_ic",
+      "value": 0.1923717553095506
+    },
+    {
+      "mode": "L_parity",
+      "metric": "vol_spike_auc",
+      "value": 0.7661832832473574
+    },
+    {
+      "mode": "L_parity",
+      "metric": "vol_spike_auc_from_E",
+      "value": 0.7802237991356655
+    },
+    {
+      "mode": "L_parity",
+      "metric": "F_odd_resid_mean",
+      "value": 0.06623335632204892
+    },
+    {
+      "mode": "L_parity",
+      "metric": "alpha_even_resid_mean",
+      "value": 0.09866849171118558
+    },
+    {
+      "mode": "L_parity",
+      "metric": "U_odd_resid_mean",
+      "value": 0.09395347150916532
+    },
+    {
+      "mode": "L_parity",
+      "metric": "E_even_resid_mean",
+      "value": 0.30040058820745646
+    },
+    {
+      "mode": "L_parity",
+      "metric": "kappa",
+      "value": 0.8896690607070923
+    },
+    {
+      "mode": "parity_aug",
+      "metric": "E_ic",
+      "value": 0.3043288574331167
+    },
+    {
+      "mode": "parity_aug",
+      "metric": "Edot_ic",
+      "value": 0.2048368760419767
+    },
+    {
+      "mode": "parity_aug",
+      "metric": "vol_spike_auc",
+      "value": 0.6992869984304374
+    },
+    {
+      "mode": "parity_aug",
+      "metric": "vol_spike_auc_from_E",
+      "value": 0.7711049539633525
+    },
+    {
+      "mode": "parity_aug",
+      "metric": "F_odd_resid_mean",
+      "value": 1.6366817201339434
+    },
+    {
+      "mode": "parity_aug",
+      "metric": "alpha_even_resid_mean",
+      "value": 0.29786739064542567
+    },
+    {
+      "mode": "parity_aug",
+      "metric": "U_odd_resid_mean",
+      "value": 0.16415031279296302
+    },
+    {
+      "mode": "parity_aug",
+      "metric": "E_even_resid_mean",
+      "value": 0.10196496457937992
+    },
+    {
+      "mode": "parity_aug",
+      "metric": "kappa",
+      "value": 0.962813138961792
+    },
+    {
+      "mode": "L_parity_plus_aug",
+      "metric": "E_ic",
+      "value": 0.44382122031827165
+    },
+    {
+      "mode": "L_parity_plus_aug",
+      "metric": "Edot_ic",
+      "value": 0.13847704499610033
+    },
+    {
+      "mode": "L_parity_plus_aug",
+      "metric": "vol_spike_auc",
+      "value": 0.7334559157960195
+    },
+    {
+      "mode": "L_parity_plus_aug",
+      "metric": "vol_spike_auc_from_E",
+      "value": 0.7807041365999202
+    },
+    {
+      "mode": "L_parity_plus_aug",
+      "metric": "F_odd_resid_mean",
+      "value": 0.044523866473533034
+    },
+    {
+      "mode": "L_parity_plus_aug",
+      "metric": "alpha_even_resid_mean",
+      "value": 0.07386369679982334
+    },
+    {
+      "mode": "L_parity_plus_aug",
+      "metric": "U_odd_resid_mean",
+      "value": 0.06012559261213007
+    },
+    {
+      "mode": "L_parity_plus_aug",
+      "metric": "E_even_resid_mean",
+      "value": 0.09446797273876585
+    },
+    {
+      "mode": "L_parity_plus_aug",
+      "metric": "kappa",
+      "value": 0.8947955965995789
+    },
+    {
+      "mode": "BASE_rv24",
+      "metric": "vol_spike_auc",
+      "value": 0.787886415922544
+    },
+    {
+      "mode": "ORACLE_e_stress24",
+      "metric": "vol_spike_auc",
+      "value": 0.8073512264586266
+    }
+  ],
+  "deltas_vs_baseline": [
+    {
+      "mode": "L_parity",
+      "d_Edot_ic": -0.18921813047797906,
+      "d_E_ic": 0.08999734052668801,
+      "d_vol": 0.06460561635520745,
+      "d_F_resid": -2.9235447738101796,
+      "d_alpha_resid": -0.3245846766058618,
+      "helps_metrics": true,
+      "enforces_parity": true
+    },
+    {
+      "mode": "parity_aug",
+      "d_Edot_ic": -0.17675300974555297,
+      "d_E_ic": -0.1894139349089946,
+      "d_vol": -0.002290668461712553,
+      "d_F_resid": -1.353096409998285,
+      "d_alpha_resid": -0.12538577767162173,
+      "helps_metrics": false,
+      "enforces_parity": true
+    },
+    {
+      "mode": "L_parity_plus_aug",
+      "d_Edot_ic": -0.24311284079142934,
+      "d_E_ic": -0.04992157202383968,
+      "d_vol": 0.03187824890386959,
+      "d_F_resid": -2.945254263658695,
+      "d_alpha_resid": -0.34938947151722405,
+      "helps_metrics": true,
+      "enforces_parity": true
+    }
+  ],
+  "verdict": "YES with tradeoff — +L_parity enforces F/α/U parity and lifts E IC (+0.09) and vol AUC (+0.06); Ė IC drops (−0.19). Augmentation alone hurts. Prefer +L_parity over −s aug.",
+  "verdict_detail": {
+    "best_arm": "L_parity",
+    "structure_enforced": true,
+    "E_ic_and_vol_improve": true,
+    "Edot_ic_tradeoff": true,
+    "parity_aug_alone": "hurts E/Ė; weak residual reduction vs L_parity"
+  },
+  "kappas": {
+    "baseline": 0.9780200123786926,
+    "L_parity": 0.8896690607070923,
+    "parity_aug": 0.962813138961792,
+    "L_parity_plus_aug": 0.8947955965995789
+  },
+  "elapsed_s": 709.8838169574738,
+  "executed": true,
+  "prior_rollout_note": "Builds on canonical_rollout_v1 teacher-forced energy/regime finding; does not revisit \u0394s MSE debate.",
+  "meta": {
+    "source": "ode_bsdt_coupled_trajectory",
+    "control": "ext7_unified",
+    "use_unified_controller": true,
+    "theta": 121.0,
+    "u_max": 1.0,
+    "control_calibration": {
+      "rho": 0.00653926776252725,
+      "beta": 0.003269633881263625,
+      "c_Sigma": 2012492319000.1226,
+      "kappa_max": 307754995220190.94,
+      "kappa": 1.0,
+      "theta": 121.0,
+      "E_bar": 184.84464081144367,
+      "kappa0": 1.0,
+      "L_J": 1.0,
+      "G_norm": 88679291.8490236,
+      "M_F": 100.0,
+      "rho_min": 0.8812882515058006,
+      "lambda_ricci": 0.0,
+      "P_norm": 1.0,
+      "u_max": 1.0,
+      "stress_threshold": 307754995220190.94
+    },
+    "n_bars": 47447,
+    "n_ok": 47445,
+    "train_start": "2021-01-01",
+    "test_start": "2023-01-01",
+    "pca_k": 4,
+    "calib_bars": 500,
+    "history": 48,
+    "elapsed_s": 118.1,
+    "note": "Ext VII unified controller default; BSDT+ODE same Snapshot",
+    "columns": [
+      "E",
+      "gamma",
+      "legacy_gamma",
+      "cos_theta",
+      "psi",
+      "mfls",
+      "rhs_norm",
+      "dE_dt",
+      "rho_eff",
+      "P_t",
+      "R_t",
+      "u",
+      "V0",
+      "stress",
+      "delta_C",
+      "delta_G",
+      "delta_A",
+      "delta_T",
+      "S_C",
+      "S_G",
+      "S_A",
+      "S_T",
+      "dom_ch",
+      "theta_ddot",
+      "cos_psi",
+      "z_delta_C",
+      "z_delta_G",
+      "z_delta_A",
+      "z_delta_T",
+      "z_S_C",
+      "z_S_G",
+      "z_S_A",
+      "z_S_T",
+      "unit_ret"
+    ]
+  }
+}

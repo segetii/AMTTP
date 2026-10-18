@@ -1,0 +1,180 @@
+{
+  "version": "canonical_af_residual_modes_v1",
+  "philosophy": {
+    "form": "residual-mode sampling",
+    "decomposition": "X_future = mu_h(X_t) + R_sampled",
+    "mu": "frozen Stage-1 multi-horizon mean",
+    "R": "empirical/GMM residual modes per (horizon x stress regime)",
+    "not": "recursive one-step state rollout (AF v1); mean-field R-hat NN",
+    "v3_conclusion": "R-hat mean-field NO OOS transfer; compose R-hat\u22480; \u03b5 multimodal on E \u2192 AF JUSTIFIED as residual modes"
+  },
+  "train_start": "2021-01-01",
+  "test_start": "2023-01-01",
+  "frozen_stage1": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_multihorizon_transition_v1\\multihorizon_weights.pt",
+  "horizons_eval": [
+    24,
+    72
+  ],
+  "horizons_fit": [
+    6,
+    12,
+    24,
+    72
+  ],
+  "n_regimes": 5,
+  "k_members": 24,
+  "n_origins": 400,
+  "oos_stride": 24,
+  "band": [
+    0.1,
+    0.9
+  ],
+  "regime_edges": [
+    75.6954607845441,
+    830.4168291799506,
+    1746.0604306889531,
+    3704.893238504217,
+    10782.550718109529,
+    10945676.909762383
+  ],
+  "multimodal_cells_eval": "10/10",
+  "focus_targets": [
+    "E",
+    "e_stress24"
+  ],
+  "val_calibration": {
+    "24": {
+      "center_mode": "zero_mean",
+      "scale_E": 0.75,
+      "scale_stress": 0.75,
+      "global_blend": 0.75,
+      "val_score": 0.03302563983061077,
+      "val_cov_E": 0.8169014084507042,
+      "val_cov_S": 0.8028169014084507,
+      "val_crps_E": 98.97649233612273,
+      "val_crps_S": 77733.69339407475,
+      "grid_n": 184
+    },
+    "72": {
+      "center_mode": "zero_mean",
+      "scale_E": 0.75,
+      "scale_stress": 3.0,
+      "global_blend": 0.5,
+      "val_score": 0.038367476091564844,
+      "val_cov_E": 0.8169014084507042,
+      "val_cov_S": 0.7934272300469484,
+      "val_crps_E": 108.23300180634428,
+      "val_crps_S": 89646.36605614188,
+      "grid_n": 184
+    }
+  },
+  "verdict": {
+    "calibration_verdict": "MIXED",
+    "detail": "Partial win (3/4 full; 3/4 CRPS; 4/4 coverage). Residual modes help some cells but not uniformly.",
+    "right_af_form": "YES \u2014 residual-mode sampling is the correct AF form given v3 (mean-field R\u0302 fails OOS; \u03b5 multimodal on E); structure is right even if calibration edge is incomplete.",
+    "n_win": 3,
+    "n_checks": 4,
+    "n_crps_wins": 3,
+    "n_cov_ok": 4,
+    "checks": [
+      {
+        "h": 24,
+        "target": "E",
+        "af_crps": 25.515786166070477,
+        "naive_best_crps": 31.792480051536103,
+        "boot_crps": 31.792480051536103,
+        "gauss_crps": 68.93989294732754,
+        "beat_crps": true,
+        "af_cov": 0.885,
+        "boot_cov": 0.91,
+        "af_cov_err": 0.08499999999999996,
+        "boot_cov_err": 0.10999999999999999,
+        "beat_cov": true,
+        "cov_ok_band": true,
+        "win": true
+      },
+      {
+        "h": 24,
+        "target": "e_stress24",
+        "af_crps": 3537.2086884774235,
+        "naive_best_crps": 6709.183067391867,
+        "boot_crps": 6709.183067391867,
+        "gauss_crps": 47135.52062079901,
+        "beat_crps": true,
+        "af_cov": 0.8475,
+        "boot_cov": 0.4325,
+        "af_cov_err": 0.04749999999999999,
+        "boot_cov_err": 0.36750000000000005,
+        "beat_cov": true,
+        "cov_ok_band": true,
+        "win": true
+      },
+      {
+        "h": 72,
+        "target": "E",
+        "af_crps": 29.11544519208187,
+        "naive_best_crps": 34.527415832391654,
+        "boot_crps": 34.527415832391654,
+        "gauss_crps": 66.70592407893669,
+        "beat_crps": true,
+        "af_cov": 0.85,
+        "boot_cov": 0.92,
+        "af_cov_err": 0.04999999999999993,
+        "boot_cov_err": 0.12,
+        "beat_cov": true,
+        "cov_ok_band": true,
+        "win": true
+      },
+      {
+        "h": 72,
+        "target": "e_stress24",
+        "af_crps": 9263.673342714617,
+        "naive_best_crps": 3577.9533270367065,
+        "boot_crps": 3577.9533270367065,
+        "gauss_crps": 38817.12350856984,
+        "beat_crps": false,
+        "af_cov": 0.9,
+        "boot_cov": 0.9125,
+        "af_cov_err": 0.09999999999999998,
+        "boot_cov_err": 0.11249999999999993,
+        "beat_cov": true,
+        "cov_ok_band": true,
+        "win": false
+      }
+    ],
+    "vs_af_v1": [
+      {
+        "h": 24,
+        "target": "E",
+        "resid_mode_crps": 25.515786166070477,
+        "af_v1_crps": 113.2403564453125,
+        "resid_beats_af_v1": true
+      },
+      {
+        "h": 24,
+        "target": "e_stress24",
+        "resid_mode_crps": 3537.2086884774235,
+        "af_v1_crps": 3761.01171875,
+        "resid_beats_af_v1": true
+      },
+      {
+        "h": 72,
+        "target": "E",
+        "resid_mode_crps": 29.11544519208187,
+        "af_v1_crps": 135.1266632080078,
+        "resid_beats_af_v1": true
+      },
+      {
+        "h": 72,
+        "target": "e_stress24",
+        "resid_mode_crps": 9263.673342714617,
+        "af_v1_crps": 1529.37890625,
+        "resid_beats_af_v1": false
+      }
+    ],
+    "af_v1_note": "resid-mode beats AF-v1 rollout on CRPS in 3/4 key checks"
+  },
+  "v3_pointer": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_residual_field_v3",
+  "af_v1_pointer": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\canonical_alternative_futures_v1",
+  "elapsed_sec": 152.7662832736969
+}

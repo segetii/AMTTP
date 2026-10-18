@@ -1,0 +1,144 @@
+{
+  "laws": {
+    "target_rate": "q=[alpha_hat+eta+d_parallel]_+",
+    "threat_scaled": "q=(1+k)[alpha_hat+d_parallel]_+"
+  },
+  "monte_carlo": {
+    "n": 100000,
+    "target_rate_fail": 0,
+    "threat_scaled_nonincrease_fail": 0,
+    "threat_scaled_strict_bound_fail": 0,
+    "threat_scaled_exact_idle_fail": 0,
+    "target_acts_while_true_healing": 26094,
+    "note": "Target-rate activation during healing is expected when descent is slower than the requested eta or uncertainty covers a possible climb."
+  },
+  "synthetic": {
+    "expanding": {
+      "name": "linear expanding F=3z",
+      "tested": 500,
+      "alpha_min": 0.4999999999999998,
+      "alpha_max": 0.5000000000000002,
+      "target_rate_fail": 0,
+      "target_active": 500,
+      "target_max_q": 0.5500000000000003,
+      "threat_scaled_fail": 0,
+      "threat_scaled_active": 500,
+      "threat_scaled_max_q": 0.6250000000000002
+    },
+    "stable": {
+      "name": "linear stable F=-0.4z",
+      "tested": 500,
+      "alpha_min": -1.2000000000000004,
+      "alpha_max": -1.1999999999999997,
+      "target_rate_fail": 0,
+      "target_active": 0,
+      "target_max_q": 0.0,
+      "threat_scaled_fail": 0,
+      "threat_scaled_active": 0,
+      "threat_scaled_max_q": 0.0
+    },
+    "superquad": {
+      "name": "nonlinear superquad F=0.5||z||z",
+      "tested": 1000,
+      "alpha_min": -0.8750000000000002,
+      "alpha_max": 0.5000000000000004,
+      "target_rate_fail": 0,
+      "target_active": 500,
+      "target_max_q": 0.5500000000000005,
+      "threat_scaled_fail": 0,
+      "threat_scaled_active": 500,
+      "threat_scaled_max_q": 0.6250000000000006
+    }
+  },
+  "rapid": {
+    "calibration_steps": 730,
+    "heldout_steps": 13119,
+    "eta_from_passive_modal_margin": 0.5038865067554692,
+    "k": 0.25,
+    "passive_alpha_modes": [
+      -1.0505033373038584,
+      -1.0232041965914158,
+      -1.0077730135109384
+    ],
+    "cal_projected_error": {
+      "min": -2.770223511621905,
+      "max": 3.631830411852541,
+      "q95": 0.733698984446759,
+      "q99": 1.4058338620593274
+    },
+    "heldout": {
+      "n_transitions": 13118,
+      "alpha_hat_min": -1.0504990710028104,
+      "alpha_hat_max": -1.0077733072522097,
+      "alpha_true_min": -7.866271530777961,
+      "alpha_true_max": 2.444150187734269,
+      "projected_error_min": -6.835026019489917,
+      "projected_error_max": 3.4889519888154696,
+      "margins": {
+        "none": {
+          "d_parallel": 0.0,
+          "coverage": 0.48566854703460893,
+          "target_fail": 558,
+          "target_active": 0,
+          "target_mean_q": 0.0,
+          "target_max_q": 0.0,
+          "target_authority_loss_qmax1": 0,
+          "scaled_nonincrease_fail": 107,
+          "scaled_strict_bound_fail": 0,
+          "scaled_active": 0,
+          "scaled_mean_q": 0.0,
+          "scaled_max_q": 0.0,
+          "scaled_authority_loss_qmax1": 0
+        },
+        "q95_one_sided": {
+          "d_parallel": 0.733698984446759,
+          "coverage": 0.9812471413325202,
+          "target_fail": 246,
+          "target_active": 13118,
+          "target_mean_q": 0.21653046348708957,
+          "target_max_q": 0.22981218395001846,
+          "target_authority_loss_qmax1": 0,
+          "scaled_nonincrease_fail": 107,
+          "scaled_strict_bound_fail": 0,
+          "scaled_active": 0,
+          "scaled_mean_q": 0.0,
+          "scaled_max_q": 0.0,
+          "scaled_authority_loss_qmax1": 0
+        },
+        "q99_one_sided": {
+          "d_parallel": 1.4058338620593274,
+          "coverage": 0.9966458301570361,
+          "target_fail": 44,
+          "target_active": 13118,
+          "target_mean_q": 0.8886653410996579,
+          "target_max_q": 0.9019470615625869,
+          "target_authority_loss_qmax1": 0,
+          "scaled_nonincrease_fail": 34,
+          "scaled_strict_bound_fail": 44,
+          "scaled_active": 13118,
+          "scaled_mean_q": 0.48097354293023603,
+          "scaled_max_q": 0.4975756935088971,
+          "scaled_authority_loss_qmax1": 0
+        },
+        "cal_max_one_sided": {
+          "d_parallel": 3.631830411852541,
+          "coverage": 1.0,
+          "target_fail": 0,
+          "target_active": 13118,
+          "target_mean_q": 3.1146618908928714,
+          "target_max_q": 3.1279436113558003,
+          "target_authority_loss_qmax1": 13118,
+          "scaled_nonincrease_fail": 0,
+          "scaled_strict_bound_fail": 0,
+          "scaled_active": 13118,
+          "scaled_mean_q": 3.2634692301717534,
+          "scaled_max_q": 3.280071380750414,
+          "scaled_authority_loss_qmax1": 13118
+        }
+      }
+    },
+    "interpretation": "Quantile margins are empirical coverage claims, not deterministic bounds. cal_max is also not a hard future bound if held-out errors exceed it."
+  },
+  "algebraic_and_exact_plant_verdict": "pass",
+  "important_limit": "Held-out guarantees hold only on transitions where the chosen d_parallel actually upper-bounds projected model error."
+}

@@ -1,0 +1,321 @@
+{
+  "master": {
+    "n": 47447,
+    "start": "2021-01-01 01:00:00",
+    "end": "2026-05-31 23:00:00"
+  },
+  "already_on_godmode": {
+    "eth_tbr": {
+      "null_pct": 0.0,
+      "n_nonnull": 47447
+    },
+    "btc_tbr": {
+      "null_pct": 0.0,
+      "n_nonnull": 47447
+    },
+    "sol_tbr": {
+      "null_pct": 0.0,
+      "n_nonnull": 47447
+    }
+  },
+  "sources": [
+    {
+      "name": "binance_funding.pkl::ETHUSDT",
+      "n_native": 2249,
+      "start": "2020-06-01 00:00:00",
+      "end": "2026-07-28 00:00:00",
+      "median_step_h": 24.0,
+      "max_step_h": 24.0,
+      "n_null_native": 0,
+      "columns": [
+        "rate"
+      ],
+      "master_n": 47447,
+      "hit_on_master": 1976,
+      "miss_on_master": 0.958353531308618,
+      "miss_after_ffill": 0.0004847514068328872,
+      "can_close_by_ffill": true,
+      "can_close_by_ffill_strict": false
+    },
+    {
+      "name": "binance_funding.pkl::BTCUSDT",
+      "n_native": 2249,
+      "start": "2020-06-01 00:00:00",
+      "end": "2026-07-28 00:00:00",
+      "median_step_h": 24.0,
+      "max_step_h": 24.0,
+      "n_null_native": 0,
+      "columns": [
+        "rate"
+      ],
+      "master_n": 47447,
+      "hit_on_master": 1976,
+      "miss_on_master": 0.958353531308618,
+      "miss_after_ffill": 0.0004847514068328872,
+      "can_close_by_ffill": true,
+      "can_close_by_ffill_strict": false
+    },
+    {
+      "name": "fr_BTCUSDT",
+      "n_native": 5931,
+      "start": "2021-01-01 00:00:00.002000",
+      "end": "2026-05-31 16:00:00.004000",
+      "median_step_h": 8.0,
+      "max_step_h": 8.000013055555556,
+      "n_null_native": 0,
+      "columns": [
+        "funding_rate"
+      ],
+      "master_n": 47447,
+      "hit_on_master": 3160,
+      "miss_on_master": 0.9333993719307859,
+      "miss_after_ffill": 0.0004847514068328872,
+      "can_close_by_ffill": true,
+      "can_close_by_ffill_strict": false
+    },
+    {
+      "name": "fr_ETHUSDT",
+      "n_native": 5931,
+      "start": "2021-01-01 00:00:00.002000",
+      "end": "2026-05-31 16:00:00.004000",
+      "median_step_h": 8.0,
+      "max_step_h": 8.000013055555556,
+      "n_null_native": 0,
+      "columns": [
+        "funding_rate"
+      ],
+      "master_n": 47447,
+      "hit_on_master": 3160,
+      "miss_on_master": 0.9333993719307859,
+      "miss_after_ffill": 0.0004847514068328872,
+      "can_close_by_ffill": true,
+      "can_close_by_ffill_strict": false
+    },
+    {
+      "name": "fr_SOLUSDT",
+      "n_native": 6006,
+      "start": "2021-01-01 00:00:00.002000",
+      "end": "2026-05-31 16:00:00.004000",
+      "median_step_h": 8.0,
+      "max_step_h": 8.000013055555556,
+      "n_null_native": 0,
+      "columns": [
+        "funding_rate"
+      ],
+      "master_n": 47447,
+      "hit_on_master": 3187,
+      "miss_on_master": 0.9328303159314604,
+      "miss_after_ffill": 0.0004847514068328872,
+      "can_close_by_ffill": true,
+      "can_close_by_ffill_strict": false
+    },
+    {
+      "name": "dv_metrics_BTCUSDT",
+      "n_native": 29897,
+      "start": "2023-01-01 00:00:00",
+      "end": "2026-06-02 00:00:00",
+      "median_step_h": 1.0,
+      "max_step_h": 24.0,
+      "n_null_native": 0,
+      "columns": [
+        "oi_usd",
+        "lsr",
+        "top_lsr",
+        "taker_ls"
+      ],
+      "master_n": 47447,
+      "hit_on_master": 29872,
+      "miss_on_master": 0.37041330326469535,
+      "miss_after_ffill": 0.36923303896979787,
+      "can_close_by_ffill": false,
+      "can_close_by_ffill_strict": false,
+      "col_null_pct_native": {
+        "oi_usd": 0.0,
+        "lsr": 0.0,
+        "top_lsr": 0.0,
+        "taker_ls": 0.0
+      },
+      "col_miss_after_ffill": {
+        "oi_usd": 0.36923303896979787,
+        "lsr": 0.36923303896979787,
+        "top_lsr": 0.36923303896979787,
+        "taker_ls": 0.36923303896979787
+      }
+    },
+    {
+      "name": "dv_metrics_ETHUSDT",
+      "n_native": 38657,
+      "start": "2022-01-01 00:00:00",
+      "end": "2026-06-02 00:00:00",
+      "median_step_h": 1.0,
+      "max_step_h": 24.0,
+      "n_null_native": 7643,
+      "columns": [
+        "oi_usd",
+        "lsr",
+        "top_lsr",
+        "taker_ls"
+      ],
+      "master_n": 47447,
+      "hit_on_master": 38632,
+      "miss_on_master": 0.18578624570573482,
+      "miss_after_ffill": 0.18460598141083737,
+      "can_close_by_ffill": false,
+      "can_close_by_ffill_strict": false,
+      "col_null_pct_native": {
+        "oi_usd": 0.0,
+        "lsr": 0.011511498564296247,
+        "top_lsr": 0.19768735287270092,
+        "taker_ls": 0.07936466875339525
+      },
+      "col_miss_after_ffill": {
+        "oi_usd": 0.18460598141083737,
+        "lsr": 0.19398486732564757,
+        "top_lsr": 0.199274980504563,
+        "taker_ls": 0.199274980504563
+      }
+    },
+    {
+      "name": "dv_metrics_SOLUSDT",
+      "n_native": 38657,
+      "start": "2022-01-01 00:00:00",
+      "end": "2026-06-02 00:00:00",
+      "median_step_h": 1.0,
+      "max_step_h": 24.0,
+      "n_null_native": 7643,
+      "columns": [
+        "oi_usd",
+        "lsr",
+        "top_lsr",
+        "taker_ls"
+      ],
+      "master_n": 47447,
+      "hit_on_master": 38632,
+      "miss_on_master": 0.18578624570573482,
+      "miss_after_ffill": 0.18460598141083737,
+      "can_close_by_ffill": false,
+      "can_close_by_ffill_strict": false,
+      "col_null_pct_native": {
+        "oi_usd": 0.0,
+        "lsr": 0.011511498564296247,
+        "top_lsr": 0.19768735287270092,
+        "taker_ls": 0.07936466875339525
+      },
+      "col_miss_after_ffill": {
+        "oi_usd": 0.18460598141083737,
+        "lsr": 0.19398486732564757,
+        "top_lsr": 0.199274980504563,
+        "taker_ls": 0.199274980504563
+      }
+    },
+    {
+      "name": "npz_fg_futures::valid",
+      "n_native": 47447,
+      "start": "2021-01-01 01:00:00",
+      "end": "2026-05-31 23:00:00",
+      "median_step_h": 1.0,
+      "max_step_h": 1.0,
+      "n_null_native": 0,
+      "columns": [
+        "value"
+      ],
+      "master_n": 47447,
+      "hit_on_master": 47447,
+      "miss_on_master": 0.0,
+      "miss_after_ffill": 0.0,
+      "can_close_by_ffill": true,
+      "can_close_by_ffill_strict": true
+    }
+  ],
+  "closure_recipes": [
+    {
+      "target": "btc_funding",
+      "source": "fr_BTCUSDT ffill",
+      "miss_before": 0.9333993719307859,
+      "miss_after": 0.0004847514068328872,
+      "closed": false,
+      "n_unique_native": 5931
+    },
+    {
+      "target": "eth_funding",
+      "source": "fr_ETHUSDT ffill",
+      "miss_before": 0.9333993719307859,
+      "miss_after": 0.0004847514068328872,
+      "closed": false,
+      "n_unique_native": 5931
+    },
+    {
+      "target": "sol_funding",
+      "source": "fr_SOLUSDT ffill",
+      "miss_before": 0.9328303159314604,
+      "miss_after": 0.0004847514068328872,
+      "closed": false,
+      "n_unique_native": 6006
+    },
+    {
+      "target": "btc_funding",
+      "source": "binance_funding.pkl ffill",
+      "miss_before": 0.958353531308618,
+      "miss_after": 0.0004847514068328872,
+      "closed": false,
+      "n_unique_native": 2249
+    },
+    {
+      "target": "eth_funding",
+      "source": "binance_funding.pkl ffill",
+      "miss_before": 0.958353531308618,
+      "miss_after": 0.0004847514068328872,
+      "closed": false,
+      "n_unique_native": 2249
+    },
+    {
+      "target": "dv_metrics_BTCUSDT",
+      "source": "dv_metrics ffill",
+      "miss_before": 0.37041330326469535,
+      "miss_after": 0.36923303896979787,
+      "closed": false,
+      "fully_closed": false,
+      "n_native": 29897,
+      "col_miss_after": {
+        "oi_usd": 0.36923303896979787,
+        "lsr": 0.36923303896979787,
+        "top_lsr": 0.36923303896979787,
+        "taker_ls": 0.36923303896979787
+      }
+    },
+    {
+      "target": "dv_metrics_ETHUSDT",
+      "source": "dv_metrics ffill",
+      "miss_before": 0.18578624570573482,
+      "miss_after": 0.18460598141083737,
+      "closed": false,
+      "fully_closed": false,
+      "n_native": 38657,
+      "col_miss_after": {
+        "oi_usd": 0.18460598141083737,
+        "lsr": 0.19398486732564757,
+        "top_lsr": 0.199274980504563,
+        "taker_ls": 0.199274980504563
+      }
+    },
+    {
+      "target": "dv_metrics_SOLUSDT",
+      "source": "dv_metrics ffill",
+      "miss_before": 0.18578624570573482,
+      "miss_after": 0.18460598141083737,
+      "closed": false,
+      "fully_closed": false,
+      "n_native": 38657,
+      "col_miss_after": {
+        "oi_usd": 0.18460598141083737,
+        "lsr": 0.19398486732564757,
+        "top_lsr": 0.199274980504563,
+        "taker_ls": 0.199274980504563
+      }
+    }
+  ],
+  "verdict": {
+    "funding_closable_by_8h_ffill": false,
+    "dv_closable_by_ffill": false
+  }
+}

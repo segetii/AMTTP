@@ -1,0 +1,87 @@
+{
+  "law": {
+    "robust_threat": "r=[alpha_hat+d_parallel(X)]_+",
+    "hjb_gain": "Gamma*=clip(r*(nablaV.g)/(2*kappa),0,1)",
+    "hjb_coefficient": "q_H=Gamma* r",
+    "certified_composition": "q=max(q_H,[alpha_hat+d+eta]_+)",
+    "value": "V=(2/rho)E",
+    "kappa_calibration": "median robust-need calibration state maps to Gamma=0.5"
+  },
+  "hamiltonian_grid": {
+    "n": 20000,
+    "hamiltonian_minimizer_fail": 0,
+    "exact_dormancy_fail": 0
+  },
+  "bounded_hamiltonian_grid": {
+    "n": 20000,
+    "constrained_hamiltonian_minimizer_fail": 0,
+    "exact_dormancy_fail": 0,
+    "target_guarantee_fail_when_feasible_and_bound_holds": 0
+  },
+  "rapid_calibration": {
+    "selected": {
+      "label": "97%",
+      "coverage_nominal": 0.97,
+      "d_parallel_upper": 1.7532899389870396,
+      "robust_rate_upper": 0.7455169254761012,
+      "eta_natural": 0.5038865067554692,
+      "eta_feasible": 0.25448307452389884,
+      "target_q_upper": 1.0,
+      "scaled_q_upper": 0.9318961568451265
+    },
+    "rho": 0.33141765920381216,
+    "kappa": 1.2069830797924275,
+    "kappa_direct": 1.2511139533365028,
+    "eta": 0.25448307452389884,
+    "q_max": 1.0,
+    "k": 0.25
+  },
+  "rapid_heldout": {
+    "tested": 12388,
+    "bound_covered": 11946,
+    "robust_idle": 11122,
+    "hjb_false_on_robust_idle": 0,
+    "hjb_saturated": 0,
+    "hjb_nonincrease_violation": 63,
+    "hjb_violation_when_bound_holds": 32,
+    "filtered_target_violation": 60,
+    "filtered_violation_when_assumptions_hold": 0,
+    "filtered_authority_loss": 0,
+    "safety_filter_active": 2423,
+    "hjb_dominates_safety": 0,
+    "empirical_coverage": 0.9643203099773975,
+    "hjb_nonincrease_compliance": 0.9949144333225702,
+    "filtered_target_compliance": 0.9951566031643526,
+    "gamma_mean": 0.05198409514149242,
+    "gamma_saturation_rate": 0.0,
+    "q_hjb_mean": 0.03792179251173541,
+    "q_hjb_max": 0.6708562609082097,
+    "q_final_mean": 0.11351488334669951,
+    "q_final_max": 0.9999578305301817
+  },
+  "bound_first_rapid_heldout": {
+    "tested": 12388,
+    "bound_covered": 11946,
+    "dormant": 9965,
+    "false_on_dormant": 0,
+    "lower_bound_active": 1019,
+    "upper_bound_active": 1383,
+    "authority_loss": 0,
+    "target_violation": 48,
+    "failure_when_bound_and_feasibility_hold": 0,
+    "hjb_above_minimum": 1404,
+    "empirical_coverage": 0.9643203099773975,
+    "target_compliance": 0.996125282531482,
+    "q_safe_mean": 0.11351488334669951,
+    "q_safe_max": 0.9999578305301817,
+    "q_applied_mean": 0.19416720874967994,
+    "q_applied_max": 1.0
+  },
+  "bound_first_law": {
+    "q_safe": "[alpha_hat+d_parallel+eta]_+",
+    "feasible_set": "{0} if q_safe=0, else [q_safe,q_max]",
+    "q_unconstrained": "(nablaV.g)/(2*kappa)",
+    "q_star": "clip(q_unconstrained,q_safe,q_max)"
+  },
+  "conclusion": "The original fractional HJB is a correct cost optimizer but not a safety certificate. The bound-first HJB defines the safe set before optimization; it is the constrained Hamiltonian minimizer, exactly dormant, and satisfies the target whenever the projected error bound holds and q_safe<=q_max."
+}

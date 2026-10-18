@@ -20,6 +20,9 @@ The work connects three strands:
 
 ## Start Here
 
+Living control specification (plant, residual, HJB size, \(\gamma^*\)):
+[../CANONICAL_CONTROL.md](../CANONICAL_CONTROL.md).
+
 If you want direction instead of theory-only framing, use this order:
 
 1. **Core package** — [collapse_geometry/README.md](collapse_geometry/README.md)

@@ -1,0 +1,65 @@
+====================================================================================================
+  CANONICAL TRANSITION ANALYSIS v1 — STAGE 0
+====================================================================================================
+  TRAIN_START=2021-01-01  TEST_START=2023-01-01
+  n_train=17,519  n_oos=29,928
+  horizons=[6, 12, 24, 72]  regime_bins=5 on e_stress24
+  modality scale: logE / (ΔlogE, log1p e_stress24), winsorized 1%
+
+  Persistence (rank IC E_t vs E_{t+h}):
+    H=  6  train_ic=+0.628  oos_ic=+0.341  train_corr=+0.625  oos_corr=+0.241
+    H= 12  train_ic=+0.596  oos_ic=+0.268  train_corr=+0.580  oos_corr=+0.200
+    H= 24  train_ic=+0.586  oos_ic=+0.335  train_corr=+0.406  oos_corr=+0.158
+    H= 72  train_ic=+0.498  oos_ic=+0.264  train_corr=+0.240  oos_corr=+0.097
+
+  Uncertainty growth (std of E_{t+h}-E_t on TRAIN):
+    H=  6  resid_std=265.4  resid_iqr=61.65
+    H= 12  resid_std=280.6  resid_iqr=68.12
+    H= 24  resid_std=333.8  resid_iqr=73.76
+    H= 72  resid_std=377.8  resid_iqr=83.09
+  smooth_growth=True  persistence_oos_stable=False
+
+  Modality flags (GMM ΔBIC 2vs1 >10 & sil>0.25, or valley evidence):
+    train H=  6 Q1  k=3 ΔBIC=925.4 sil=0.5547630036294484 strong=True
+    train H=  6 Q2  k=3 ΔBIC=498.0 sil=0.5356244461529681 strong=True
+    train H=  6 Q3  k=2 ΔBIC=236.8 sil=0.5024935803772506 strong=True
+    train H=  6 Q4  k=2 ΔBIC=132.2 sil=0.47365775493280404 strong=True
+    train H=  6 Q5  k=2 ΔBIC=31.3 sil=0.4160663630790094 strong=True
+    train H= 12 Q1  k=3 ΔBIC=742.7 sil=0.5336477730564512 strong=True
+    train H= 12 Q2  k=3 ΔBIC=439.2 sil=0.5209220939703896 strong=True
+    train H= 12 Q3  k=3 ΔBIC=227.9 sil=0.4835957824441839 strong=True
+    train H= 12 Q4  k=2 ΔBIC=198.9 sil=0.48205168762211814 strong=True
+    train H= 12 Q5  k=2 ΔBIC=57.4 sil=0.41448441981567824 strong=True
+    train H= 24 Q1  k=3 ΔBIC=645.3 sil=0.5187888677372856 strong=True
+    train H= 24 Q2  k=3 ΔBIC=351.3 sil=0.4865552956792074 strong=True
+    train H= 24 Q3  k=3 ΔBIC=308.1 sil=0.49498432974330214 strong=True
+    train H= 24 Q4  k=3 ΔBIC=173.6 sil=0.4827966142560143 strong=True
+    train H= 24 Q5  k=3 ΔBIC=47.0 sil=0.43888694179574117 strong=True
+    train H= 72 Q1  k=3 ΔBIC=676.0 sil=0.5182371882061496 strong=True
+    train H= 72 Q2  k=3 ΔBIC=583.5 sil=0.5143222806485258 strong=True
+    train H= 72 Q3  k=3 ΔBIC=325.5 sil=0.5068983019603143 strong=True
+    train H= 72 Q4  k=3 ΔBIC=331.1 sil=0.509806345567166 strong=True
+    train H= 72 Q5  k=3 ΔBIC=106.3 sil=0.4599657066371434 strong=True
+    oos   H=  6 Q1  k=3 ΔBIC=3165.2 sil=0.5514401556898951 strong=True
+    oos   H=  6 Q2  k=3 ΔBIC=1865.3 sil=0.5217791946444471 strong=True
+    oos   H=  6 Q3  k=3 ΔBIC=685.4 sil=0.5024149874546934 strong=True
+    oos   H=  6 Q4  k=2 ΔBIC=168.8 sil=0.4993310486477199 strong=True
+    oos   H= 12 Q1  k=3 ΔBIC=2890.2 sil=0.5271913805797608 strong=True
+    oos   H= 12 Q2  k=3 ΔBIC=1695.2 sil=0.5007108420267817 strong=True
+    oos   H= 12 Q3  k=3 ΔBIC=692.6 sil=0.4967866201551985 strong=True
+    oos   H= 12 Q4  k=3 ΔBIC=279.1 sil=0.49036756165418427 strong=True
+    oos   H= 12 Q5  k=2 ΔBIC=24.7 sil=0.43818654566309806 strong=True
+    oos   H= 24 Q1  k=3 ΔBIC=2854.3 sil=0.5300606150417413 strong=True
+    oos   H= 24 Q2  k=3 ΔBIC=1683.3 sil=0.5060211862730953 strong=True
+    oos   H= 24 Q3  k=3 ΔBIC=747.8 sil=0.48735344373967016 strong=True
+    oos   H= 24 Q4  k=3 ΔBIC=207.9 sil=0.4699053179391093 strong=True
+    oos   H= 72 Q1  k=3 ΔBIC=2654.3 sil=0.5348728451240062 strong=True
+    oos   H= 72 Q2  k=3 ΔBIC=1706.8 sil=0.5035445619418651 strong=True
+    oos   H= 72 Q3  k=3 ΔBIC=918.1 sil=0.4909446485957833 strong=True
+    oos   H= 72 Q4  k=3 ΔBIC=264.2 sil=0.48095883495969566 strong=True
+    oos   H= 72 Q5  k=2 ΔBIC=35.6 sil=0.45827200626357956 strong=True
+
+  RECOMMENDATION: MULTIMODAL
+  Log-energy conditional futures show multimodality broadly (hit_frac=0.95 across regime×horizon cells). Branching is empirically justified, but Stage-1 should still learn direct multi-horizon means before AF resampling.
+  OUT: C:\amttp\research\adaptive-friction\pipeline\results\canonical_transition_analysis_v1
+====================================================================================================

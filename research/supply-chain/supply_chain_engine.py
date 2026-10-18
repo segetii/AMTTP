@@ -564,6 +564,7 @@ def run_simulation(
     cos_theta   = np.zeros(n_steps)
     node_health = np.zeros((n_steps, N))     # mean health per node
     cascade_depth = np.zeros(n_steps)
+    X_hist = np.zeros((n_steps, N, d))
     channels    = {k: np.zeros(n_steps) for k in
                    ["camouflage", "feature_gap", "activity", "temporal_novelty"]}
 
@@ -632,6 +633,7 @@ def run_simulation(
 
         # Node health = mean of (capacity + financial_health) / 2
         node_health[t] = 0.5 * (X[:, 2] + X[:, 3])
+        X_hist[t] = X.copy()
 
         # Channel scores
         ch = bsdt.channel_scores(X, dep)
@@ -650,6 +652,7 @@ def run_simulation(
         "cos_theta": cos_theta,
         "node_health": node_health,
         "cascade_depth": cascade_depth,
+        "X": X_hist,
         "channels": channels,
         "baselines": baselines,
         "final_state": X,

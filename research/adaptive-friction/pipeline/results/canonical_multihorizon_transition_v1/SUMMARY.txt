@@ -1,0 +1,23 @@
+====================================================================================================
+  MULTI-HORIZON TRANSITION v1 — STAGE 1
+====================================================================================================
+  TRAIN_START=2021-01-01  TEST_START=2023-01-01
+  train=14,465  val=2,553  oos=29,856
+  horizons=[6, 12, 24, 72]  direct heads  loss=Σ Huber_h
+  best_val_loss=1.0480  epochs=21
+
+  OOS vs persistence (key):
+    H=24 E: beat_mse=True ic_ok=True mse=5894/1.027e+04 ic=+0.333/+0.334
+    H=24 e_stress24: beat_mse=True ic_ok=False mse=8.68e+07/1.4e+08 ic=+0.131/+0.261
+    H=72 E: beat_mse=True ic_ok=True mse=6189/1.09e+04 ic=+0.221/+0.264
+    H=72 e_stress24: beat_mse=True ic_ok=False mse=1.311e+08/1.563e+08 ic=+0.077/+0.211
+  OOS vs one-step open-loop rollout:
+    H=24 E: multi_mse=5894  roll_mse=4.631e+05  multi_beats_roll=True
+    H=24 e_stress24: multi_mse=8.68e+07  roll_mse=1.464e+10  multi_beats_roll=True
+    H=72 E: multi_mse=6189  roll_mse=4.621e+06  multi_beats_roll=True
+    H=72 e_stress24: multi_mse=1.311e+08  roll_mse=1.371e+11  multi_beats_roll=True
+
+  VERDICT: MIXED
+  Partial wins vs persistence (2/4 key checks). Use as Stage-2 residual base with caution; inspect per-horizon tables.
+  OUT: C:\amttp\research\adaptive-friction\pipeline\results\canonical_multihorizon_transition_v1
+====================================================================================================

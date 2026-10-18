@@ -1,0 +1,195 @@
+{
+  "version": "canonical_neural_ode_v1",
+  "structure": "ds/dt = F_theta(s) - grad_s E_phi(s)",
+  "state_cols": [
+    "z_delta_C",
+    "z_delta_G",
+    "z_delta_A",
+    "z_delta_T",
+    "cos_theta",
+    "mfls",
+    "rhs_norm",
+    "gamma"
+  ],
+  "n_train": 14012,
+  "n_oos": 29927,
+  "scores": [
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "ds_mse",
+      "value": 0.724538458345509
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "ds_cosine",
+      "value": 0.45725630084899366
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "E_ic",
+      "value": 0.9688668074810952
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "Edot_ic",
+      "value": -0.1320273870131695
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "ret_ic",
+      "value": NaN
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "vol_spike_auc",
+      "value": 0.7933922897918882
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "ds_mse",
+      "value": 0.7520797610154382
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "ds_cosine",
+      "value": 0.4647339466023386
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "E_ic",
+      "value": 0.7331629679442789
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "Edot_ic",
+      "value": 0.35321588406543375
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "kappa",
+      "value": 0.9108198285102844
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "alpha_mean",
+      "value": 0.8791137933731079
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "gnorm_mean",
+      "value": 0.8546369075775146
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "Fnorm_mean",
+      "value": 1.6548367738723755
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "vol_spike_auc",
+      "value": 0.7740547478031911
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "ds_cosine_oos",
+      "value": 0.4717853879400439
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "ds_cosine_oos",
+      "value": 0.4630481320430547
+    },
+    {
+      "mode": "CANONICAL",
+      "metric": "ds_mse_oos",
+      "value": 0.7617110066995141
+    },
+    {
+      "mode": "UNSTRUCTURED",
+      "metric": "ds_mse_oos",
+      "value": 0.7391646518684624
+    },
+    {
+      "mode": "BASE_rv24",
+      "metric": "vol_spike_auc",
+      "value": 0.787886415922544
+    },
+    {
+      "mode": "ORACLE_e_stress24",
+      "metric": "vol_spike_auc",
+      "value": 0.8073512264586266
+    }
+  ],
+  "elapsed_s": 43.16328454017639,
+  "executed": true,
+  "meta": {
+    "source": "ode_bsdt_coupled_trajectory",
+    "control": "ext7_unified",
+    "use_unified_controller": true,
+    "theta": 121.0,
+    "u_max": 1.0,
+    "control_calibration": {
+      "rho": 0.00653926776252725,
+      "beta": 0.003269633881263625,
+      "c_Sigma": 2012492319000.1226,
+      "kappa_max": 307754995220190.94,
+      "kappa": 1.0,
+      "theta": 121.0,
+      "E_bar": 184.84464081144367,
+      "kappa0": 1.0,
+      "L_J": 1.0,
+      "G_norm": 88679291.8490236,
+      "M_F": 100.0,
+      "rho_min": 0.8812882515058006,
+      "lambda_ricci": 0.0,
+      "P_norm": 1.0,
+      "u_max": 1.0,
+      "stress_threshold": 307754995220190.94
+    },
+    "n_bars": 47447,
+    "n_ok": 47445,
+    "train_start": "2021-01-01",
+    "test_start": "2023-01-01",
+    "pca_k": 4,
+    "calib_bars": 500,
+    "history": 48,
+    "elapsed_s": 118.1,
+    "note": "Ext VII unified controller default; BSDT+ODE same Snapshot",
+    "columns": [
+      "E",
+      "gamma",
+      "legacy_gamma",
+      "cos_theta",
+      "psi",
+      "mfls",
+      "rhs_norm",
+      "dE_dt",
+      "rho_eff",
+      "P_t",
+      "R_t",
+      "u",
+      "V0",
+      "stress",
+      "delta_C",
+      "delta_G",
+      "delta_A",
+      "delta_T",
+      "S_C",
+      "S_G",
+      "S_A",
+      "S_T",
+      "dom_ch",
+      "theta_ddot",
+      "cos_psi",
+      "z_delta_C",
+      "z_delta_G",
+      "z_delta_A",
+      "z_delta_T",
+      "z_S_C",
+      "z_S_G",
+      "z_S_A",
+      "z_S_T",
+      "unit_ret"
+    ]
+  }
+}

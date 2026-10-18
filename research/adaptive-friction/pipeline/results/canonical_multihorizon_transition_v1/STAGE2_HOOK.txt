@@ -1,0 +1,9 @@
+Stage 2 — Residual Correction (NOT RUN)
+--------------------------------------
+Inputs prepared by Stage 1:
+  - C:\amttp\research\adaptive-friction\pipeline\results\canonical_multihorizon_transition_v1\multihorizon_weights.pt
+  - C:\amttp\research\adaptive-friction\pipeline\results\canonical_multihorizon_transition_v1\oos_predictions.parquet
+  - C:\amttp\research\adaptive-friction\pipeline\results\canonical_multihorizon_transition_v1\metrics.csv
+Next: learn residual ε_h = X_{t+h} - f_h(X_t) with optional
+regime conditioning. Do not resume AF sampling until residuals
+are characterized.

@@ -1,0 +1,138 @@
+{
+  "version": "lgbm_price_direction_probe_v1",
+  "traj": "C:\\amttp\\research\\adaptive-friction\\pipeline\\results\\ode_bsdt_coupled\\ext7\\coupled_trajectory.parquet",
+  "n_features": 40,
+  "features": [
+    "E",
+    "gamma",
+    "legacy_gamma",
+    "u",
+    "V0",
+    "stress",
+    "cos_theta",
+    "psi",
+    "mfls",
+    "rhs_norm",
+    "dE_dt",
+    "rho_eff",
+    "P_t",
+    "R_t",
+    "theta_ddot",
+    "cos_psi",
+    "delta_C",
+    "delta_G",
+    "delta_A",
+    "delta_T",
+    "z_delta_C",
+    "z_delta_G",
+    "z_delta_A",
+    "z_delta_T",
+    "S_C",
+    "S_G",
+    "S_A",
+    "S_T",
+    "E_rm12",
+    "E_rm48",
+    "u_rm12",
+    "u_rm48",
+    "cos_theta_rm12",
+    "cos_theta_rm48",
+    "delta_C_rm12",
+    "delta_C_rm48",
+    "delta_G_rm12",
+    "delta_G_rm48",
+    "rhs_norm_rm12",
+    "rhs_norm_rm48"
+  ],
+  "horizons": [
+    1,
+    24,
+    168
+  ],
+  "refit": 2160,
+  "results": [
+    {
+      "H": 1,
+      "model": "lgbm",
+      "n": 29927,
+      "hit": 0.5023557322818859,
+      "auc": 0.4995361369960052,
+      "base": 0.5124469542553547,
+      "logloss": 0.6947374918203413
+    },
+    {
+      "H": 1,
+      "model": "always_long",
+      "n": 29927,
+      "hit": 0.5124469542553547,
+      "auc": 0.5,
+      "base": 0.5124469542553547,
+      "logloss": 0.708511372167308
+    },
+    {
+      "H": 1,
+      "model": "mom1",
+      "n": 29927,
+      "hit": 0.47599157951014137,
+      "auc": 0.4756666466280172,
+      "base": 0.5124469542553547,
+      "logloss": 0.7232927546294995
+    },
+    {
+      "H": 24,
+      "model": "lgbm",
+      "n": 29904,
+      "hit": 0.4991639914392723,
+      "auc": 0.501624509027921,
+      "base": 0.5212011771000535,
+      "logloss": 0.709358776222728
+    },
+    {
+      "H": 24,
+      "model": "always_long",
+      "n": 29904,
+      "hit": 0.5212011771000535,
+      "auc": 0.5,
+      "base": 0.5212011771000535,
+      "logloss": 0.7049618402551793
+    },
+    {
+      "H": 24,
+      "model": "mom1",
+      "n": 29904,
+      "hit": 0.4938469769930444,
+      "auc": 0.4933103079763973,
+      "base": 0.5212011771000535,
+      "logloss": 0.71605301395878
+    },
+    {
+      "H": 168,
+      "model": "lgbm",
+      "n": 29760,
+      "hit": 0.48269489247311825,
+      "auc": 0.47892801949462727,
+      "base": 0.5297715053763441,
+      "logloss": 0.7329283568052263
+    },
+    {
+      "H": 168,
+      "model": "always_long",
+      "n": 29760,
+      "hit": 0.5297715053763441,
+      "auc": 0.5,
+      "base": 0.5297715053763441,
+      "logloss": 0.7014868711741106
+    },
+    {
+      "H": 168,
+      "model": "mom1",
+      "n": 29760,
+      "hit": 0.5000672043010753,
+      "auc": 0.4993405865339689,
+      "base": 0.5297715053763441,
+      "logloss": 0.7135309288208719
+    }
+  ],
+  "elapsed_s": 583.3687179088593,
+  "verdict_hint": "If LGBM OOS AUC ~0.50\u20130.52, features are not useful for price direction. If AUC >= 0.55, data has usable signal for ML."
+}

@@ -1,0 +1,16 @@
+====================================================================================================
+  RESIDUAL MoE v2 — CALIBRATION + GATE
+====================================================================================================
+  VERDICT: MIXED  (cov improved 2/4, beat GMM CRPS 2/4)
+  gate_ft: kept
+
+  H=24 E             raw 27.08/0.838  cal 27.76/0.816  GMM 25.52/0.885  cov_closer=True beat_gmm=False
+  H=24 e_stress24    raw 2630/0.955  cal 3310/0.881  GMM 3537/0.848  cov_closer=True beat_gmm=True
+  H=72 E             raw 33.31/0.726  cal 30.49/0.711  GMM 29.12/0.850  cov_closer=False beat_gmm=False
+  H=72 e_stress24    raw 5593/0.295  cal 5009/0.294  GMM 9264/0.900  cov_closer=False beat_gmm=True
+
+  note: report-only regeneration from moe_v2_oos_scores.csv (no retrain)
+
+  OUT: C:\amttp\research\adaptive-friction\pipeline\results\canonical_residual_moe_v2
+  Elapsed: 0.1s
+====================================================================================================

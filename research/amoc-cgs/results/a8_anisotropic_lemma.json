@@ -1,0 +1,44 @@
+{
+  "a8_2_self_adjoint_flips": 177,
+  "arbitrary_A_flips": 452,
+  "arbitrary_example": {
+    "i": 0,
+    "t": 0.2,
+    "min": -0.0038526204276895792,
+    "self_adj": false
+  },
+  "cdct_plant_flips": 263,
+  "cdct_example": {
+    "i": 5,
+    "t": 1.0,
+    "min": -0.00019993330906558314,
+    "L_g_self_adj": false,
+    "A_g_self_adj": false
+  },
+  "rapid": {
+    "G_aniso": 2.695200509716652,
+    "A_g_self_adjoint": false,
+    "L_g_self_adjoint": false,
+    "commutator_fro": 0.003254186846353054,
+    "commutator_rel": 0.032705309124756034,
+    "A_hurwitz": true,
+    "lyapunov": {
+      "hurwitz": true,
+      "P_spd": true,
+      "PG_GP_min": 0.02639037283658344,
+      "A8": true
+    },
+    "min_inner_t": {
+      "1": 0.004708728576122643,
+      "2": 0.0033805102704517207,
+      "4": 0.0013979914986035759,
+      "8": 4.1066950104064464e-05,
+      "16": 2.1192641568383663e-08
+    }
+  },
+  "verdict": {
+    "A8_2": "holds numerically; 0 flips on G-self-adjoint Hurwitz",
+    "arbitrary_Lipschitz_A": "FALSE as a general lemma",
+    "CDCT_A_equals_L_minus_2G": "can flip"
+  }
+}

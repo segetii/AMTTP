@@ -1,0 +1,331 @@
+{
+  "version": "energetic_gap_fix_v2",
+  "alpha_issue": "alpha=(P-R)/R saturated at -1 because |P|<<R",
+  "fix": "e_stress=E*rolling_mean(|dE|,24); level x energy roughness; no price rv",
+  "scores": [
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "BASE_rv24",
+      "auc": 0.787886415922544,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "e_stress24",
+      "auc": 0.8073512264586266,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "e_stress12",
+      "auc": 0.7912952944542667,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "e_stress48",
+      "auc": 0.80680551811282,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "logE",
+      "auc": 0.7729468746847229,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "z_logE",
+      "auc": 0.7649540956655922,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "rank_logE_1w",
+      "auc": 0.696432180501367,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "e_vol24",
+      "auc": 0.6095626725237212,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "abs_dE",
+      "auc": 0.7047497878857545,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "R_perp",
+      "auc": 0.30897454132878616,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "BASE_rv24",
+      "auc": 0.6789205230690508,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "e_stress24",
+      "auc": 0.6554787955737775,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "e_stress12",
+      "auc": 0.6452725431327839,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "e_stress48",
+      "auc": 0.646084671265081,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "logE",
+      "auc": 0.6338799274922198,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "z_logE",
+      "auc": 0.6407182228123955,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "rank_logE_1w",
+      "auc": 0.5799153258821956,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "e_vol24",
+      "auc": 0.5236458292996791,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "abs_dE",
+      "auc": 0.5900158690671736,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "R_perp",
+      "auc": 0.45388855011329277,
+      "kind": "single"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "WF_energetic_logit",
+      "auc": 0.7534206213086745,
+      "kind": "ensemble"
+    },
+    {
+      "H": 24,
+      "label": "dd_onset",
+      "signal": "WF_energetic_logit",
+      "auc": 0.5364633803537895,
+      "kind": "ensemble"
+    },
+    {
+      "H": 24,
+      "label": "vol_spike",
+      "signal": "BLEND_e_stress+rv24",
+      "auc": 0.7911107178475324,
+      "kind": "blend"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "BASE_rv24",
+      "auc": 0.7791761285681555,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "e_stress24",
+      "auc": 0.7025691229169757,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "e_stress12",
+      "auc": 0.6567167444495442,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "e_stress48",
+      "auc": 0.7326265776319647,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "logE",
+      "auc": 0.6855101985162013,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "z_logE",
+      "auc": 0.6913840113778547,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "rank_logE_1w",
+      "auc": 0.6251419959285127,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "e_vol24",
+      "auc": 0.5293837781139612,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "abs_dE",
+      "auc": 0.6009806944084302,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "R_perp",
+      "auc": 0.3979398823172873,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "BASE_rv24",
+      "auc": 0.6162737372257228,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "e_stress24",
+      "auc": 0.5412898153123085,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "e_stress12",
+      "auc": 0.5232672881588527,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "e_stress48",
+      "auc": 0.5698706736475994,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "logE",
+      "auc": 0.5605460133710756,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "z_logE",
+      "auc": 0.5760037998168708,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "rank_logE_1w",
+      "auc": 0.514039106093275,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "e_vol24",
+      "auc": 0.4247666206129792,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "abs_dE",
+      "auc": 0.5192929285880978,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "R_perp",
+      "auc": 0.4803616687561395,
+      "kind": "single"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "WF_energetic_logit",
+      "auc": 0.5603701284784861,
+      "kind": "ensemble"
+    },
+    {
+      "H": 72,
+      "label": "dd_onset",
+      "signal": "WF_energetic_logit",
+      "auc": 0.3868009666622474,
+      "kind": "ensemble"
+    },
+    {
+      "H": 72,
+      "label": "vol_spike",
+      "signal": "BLEND_e_stress+rv24",
+      "auc": 0.779194154906022,
+      "kind": "blend"
+    }
+  ],
+  "elapsed_s": 217.91020560264587,
+  "executed": true
+}

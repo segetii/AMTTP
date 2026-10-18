@@ -1,0 +1,84 @@
+{
+  "claim": "A8 empirical support on RAPID 26N AMOC 3-agent panel; not a general proof",
+  "source": "rapid_amoc_clean.csv (Smeed et al. RAPID-MOCHA-WBTS)",
+  "state": "t_gs10 (Florida Current), t_ek10 (Ekman), t_umo10 (upper mid-ocean)",
+  "excluded": "moc_mar_hc10 derived/collinear; 8-channel therm/umo pair noted",
+  "eight_channel_cal40_gate": {
+    "n_cal": 40,
+    "dim": 8,
+    "finite": true,
+    "cov_rank": 7,
+    "full_rank": false,
+    "kappa": 907198.2551313284,
+    "pass": false
+  },
+  "n_panels": 2,
+  "total_starts": 26924,
+  "total_violations": 3762,
+  "global_min_inner": -826159338713.7493,
+  "protocol": {
+    "metric": "shrinkage Fisher G from calibration window",
+    "jacobian": "local least-squares J_base minus 2G",
+    "integration": "400 steps at dt=0.02",
+    "warmup_days": 365,
+    "crisis_window": "2009-06-01 to 2010-06-01 plus MOC < 5th-pctile of cal"
+  },
+  "panels": [
+    {
+      "panel": "rapid_3agent_cal40",
+      "n_steps": 13849,
+      "date_start": "2005-04-07",
+      "date_end": "2024-03-22",
+      "cal_steps": 40,
+      "gate": {
+        "n_cal": 40,
+        "dim": 3,
+        "finite": true,
+        "cov_rank": 3,
+        "full_rank": true,
+        "kappa": 17.19089485800082,
+        "pass": true
+      },
+      "eigG_min": 0.20266707613557625,
+      "eigG_max": 1.587238364274652,
+      "anisotropy": 7.831752421458196,
+      "tested": 13807,
+      "violations": 2906,
+      "near_zero": 5370,
+      "min_inner": -826159338713.7493,
+      "p05_inner": -0.7186873648074062,
+      "median_inner": 0.021686064403105346,
+      "min_inner_crisis": -498583.67412919505,
+      "n_crisis_starts": 3007,
+      "moc_event_threshold_sv": 13.61118945
+    },
+    {
+      "panel": "rapid_3agent_cal730",
+      "n_steps": 13849,
+      "date_start": "2005-04-07",
+      "date_end": "2024-03-22",
+      "cal_steps": 730,
+      "gate": {
+        "n_cal": 730,
+        "dim": 3,
+        "finite": true,
+        "cov_rank": 3,
+        "full_rank": true,
+        "kappa": 2.69520050971665,
+        "pass": true
+      },
+      "eigG_min": 0.0845023271082119,
+      "eigG_max": 0.19111446053180528,
+      "anisotropy": 2.2616473069086975,
+      "tested": 13117,
+      "violations": 856,
+      "near_zero": 275,
+      "min_inner": -3546.6820980436855,
+      "p05_inner": -0.07269157974919883,
+      "median_inner": 0.73163583150671,
+      "min_inner_crisis": -164.70194130264696,
+      "n_crisis_starts": 1799,
+      "moc_event_threshold_sv": 11.7856083
+    }
+  ]
+}
