@@ -1,1 +1,0 @@
-"""High-level signal pipelines."""
